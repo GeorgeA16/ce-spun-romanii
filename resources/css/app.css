@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+
+    --color-night: #0b1530;
+    --color-night-glow: #1c2c5e;
+    --color-field: #0f1b3d;
+    --color-panel: #13224a;
+    --color-panel-line: #22356b;
+    --color-panel-active: #1a2b5c;
+    --color-tile: #1e3370;
+    --color-tile-line: #2f4a94;
+    --color-captain: #5b7bd8;
+    --color-gold: #f5b82e;
+    --color-gold-light: #ffd36b;
+    --color-gold-dark: #b9851a;
+    --color-ink: #e8ecf8;
+    --color-ink-soft: #b9c3e3;
+    --color-ink-muted: #9aa7d1;
+    --color-strike: #e5484d;
+    --color-danger: #ff8a7a;
+}
+
+@layer base {
+    body {
+        @apply bg-night text-ink;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-gold-light);
+        outline-offset: 4px;
+    }
+}
+
+@layer components {
+    .btn-gold {
+        @apply inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-8 font-display text-xl font-extrabold text-night transition-colors hover:bg-gold-light disabled:opacity-60;
+    }
+
+    .btn-outline {
+        @apply inline-flex min-h-12 items-center justify-center rounded-full border-2 border-gold px-7 font-semibold text-gold transition-colors hover:bg-panel-active disabled:opacity-60;
+    }
+
+    .btn-quiet {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-tile-line bg-panel px-4 text-sm font-semibold text-ink transition-colors hover:border-captain disabled:opacity-50;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

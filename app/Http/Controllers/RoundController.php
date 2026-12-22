@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\GameStatus;
+use App\Models\Game;
+use App\Models\Question;
+use App\Models\Round;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+
+class RoundController extends Controller
+{
+    /** Swaps a question the players have seen recently, before anyone answered. */
+    public function replaceQuestion(Game $game, Round $round): RedirectResponse
+    {
+        abort_unless($game->isCurrent($round), 409);
+        abort_if($round->events()->exists(), 409);
+
+        $question = Question::available()
+            ->whereNotIn('id', $game->rounds()->pluck('question_id'))
+            ->first();
+
+        if ($question !== null) {
+            DB::transaction(function () use ($game, $round, $question) {
+                $round->update(['question_id' => $question->id]);
+                $question->update(['last_used_game' => $game->id]);
+            });
+        }
+
+        return to_route('games.show', $game);
+    }
+
+    /** Records the result worked out by the board and moves on to the next round. */
+    public function end(Request $request, Game $game, Round $round): RedirectResponse
+    {
+        abort_unless($game->isCurrent($round), 409);
+
+        $result = $request->validate([
+            'winning_team_id' => ['nullable', Rule::in($game->teams()->pluck('id'))],
+            'points' => ['required', 'integer', 'min:0', 'max:'.(100 * $round->multiplier)],
+            'is_steal' => ['required', 'boolean'],
+        ]);
+
+        DB::transaction(function () use ($game, $round, $result) {
+            $round->update($result);
+
+            if (isset($result['winning_team_id'])) {
+                $game->teams()->whereKey($result['winning_team_id'])->increment('score', $result['points']);
+            }
+
+            $game->teams()->update(['is_playing' => false]);
+
+            $isLast = $round->number === $game->rounds()->max('number');
+
+            $game->update($isLast
+                ? ['status' => GameStatus::Finished]
+                : ['current_round' => $round->number + 1]);
+        });
+
+        return to_route('games.show', $game);
+    }
+}

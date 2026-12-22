@@ -1,103 +1,103 @@
 # Ce spun românii?
 
-Joc de petrecere în browser, în stilul emisiunii „Ce spun românii?” (Family Feud). Se joacă pe un singur ecran, laptop sau TV: două echipe, iar un prezentator ține mouse-ul și tastează răspunsurile. Interfața e în engleză, întrebările și răspunsurile sunt în română (546 de întrebări).
+A browser party game in the style of the TV show "Ce spun românii?" (the Romanian Family Feud). It is played on one screen, a laptop or a TV: two teams, and a host who holds the mouse and types the answers. The interface is in English; the questions and answers are in Romanian (546 questions).
 
-Făcut cu Laravel, Inertia, Vue 3, Tailwind CSS și SQLite. Nu are nevoie de cont, de login sau de internet după instalare.
+Built with Laravel, Inertia, Vue 3, Tailwind CSS and SQLite. No account, login or internet connection is needed once it is installed.
 
-## Ce îți trebuie
+## Requirements
 
-- **PHP 8.4** sau mai nou, cu extensiile `pdo_sqlite`, `sqlite3`, `mbstring`, `xml` și `curl`
+- **PHP 8.4** or newer, with the `pdo_sqlite`, `sqlite3`, `mbstring`, `xml` and `curl` extensions
 - **Composer** 2
-- **Node.js 22** sau mai nou (vine cu npm)
+- **Node.js 22** or newer (npm comes with it)
 - **Git**
 
-Pe Windows, cel mai simplu e să rulezi proiectul în **WSL** (Ubuntu). Pe Ubuntu sau Debian:
+On Windows, the easiest way is to run the project in **WSL** (Ubuntu). On Ubuntu or Debian:
 
 ```bash
 sudo apt install php8.4-cli php8.4-sqlite3 php8.4-mbstring php8.4-xml php8.4-curl unzip
 ```
 
-Composer: https://getcomposer.org/download/. Node: https://nodejs.org (sau prin `nvm`).
+Composer: https://getcomposer.org/download/. Node: https://nodejs.org (or through `nvm`).
 
-## Instalare
+## Installation
 
 ```bash
-git clone <adresa-repo-ului>
+git clone <repository-url>
 cd ce-spun-romanii
 composer run setup
 ```
 
-`composer run setup` face tot, o singură dată:
+`composer run setup` does everything, once:
 
-1. instalează pachetele PHP și JavaScript;
-2. creează fișierul `.env` și cheia aplicației;
-3. creează baza de date SQLite (`database/database.sqlite`);
-4. importă întrebările;
-5. construiește frontend-ul.
+1. installs the PHP and JavaScript packages;
+2. creates the `.env` file and the application key;
+3. creates the SQLite database (`database/database.sqlite`);
+4. imports the questions;
+5. builds the frontend.
 
-## Pornire
+## Running it
 
 ```bash
 composer run dev
 ```
 
-Apoi deschide **http://localhost:8001** în browser. Oprești cu `Ctrl+C`.
+Then open **http://localhost:8001** in a browser. Stop it with `Ctrl+C`.
 
-Pentru joc pe TV: pune browserul pe tot ecranul (`F11`).
+To play on a TV, put the browser in full screen (`F11`).
 
-## Cum se joacă
+## How to play
 
-1. **Play**, apoi **Prepare game**. Alegi echipele:
-    - **Default teams**: scrii numele echipelor, căpitanii și membrii (2–8 jucători pe echipă);
-    - **Randomize teams**: scrii 4–16 nume, iar jocul le împarte aleatoriu în două echipe.
-2. **Start game**. Jocul are **5 runde**: rundele 1–3 sunt normale, runda 4 are puncte duble, runda 5 puncte triple. Înaintea fiecărei runde apare cine iese în față din fiecare echipă.
-3. **Reveal question**: prezentatorul citește întrebarea.
-4. **Duelul**: cei doi jucători din față apasă „buzzerul” (în realitate, cine bate primul în masă). Prezentatorul alege pe ecran cine a fost primul. Răspunde întâi acela; dacă nu nimerește locul 1, răspunde și adversarul. Câștigă răspunsul mai sus pe tabel. Câștigătorul alege **Play** (joacă echipa lui) sau **Pass** (dă tabelul celeilalte echipe).
-5. **Runda**: echipa care joacă răspunde pe rând, jucător după jucător. Prezentatorul tastează ce spun jucătorii și apasă Enter:
-    - dacă răspunsul e pe tabel, căsuța se întoarce și punctele se adună;
-    - dacă nu e, echipa primește un **X**;
-    - dacă răspunsul se potrivește cu mai multe căsuțe, apare „Be more specific”, fără X;
-    - un răspuns deja dezvăluit primește X (neatenție, ca în emisiune);
-    - butonul de timp expirat dă un X echipei, dacă au stat prea mult pe gânduri.
-6. **Furtul**: la al treilea X, cealaltă echipă se sfătuiește și dă **un singur răspuns**. Dacă e pe tabel, fură toate punctele rundei. Altfel, punctele rămân la prima echipă.
-7. **Reveal all answers** arată ce n-a ghicit nimeni, apoi treci la runda următoare.
-8. După runda 5 apare echipa câștigătoare. De acolo se poate juca **Fast money**: doi jucători din echipa câștigătoare răspund la 5 întrebări contra cronometru (20 de secunde primul, 25 al doilea). Al doilea nu are voie să repete răspunsurile primului.
+1. **Play**, then **Prepare game**. Choose the teams:
+    - **Default teams**: type the team names, the captains and the members (2–8 players per team);
+    - **Randomize teams**: type 4–16 names, and the game splits them randomly into two teams.
+2. **Start game**. The game has **5 rounds**: rounds 1–3 are normal, round 4 scores double and round 5 triple. Before each round, the game shows who comes forward from each team.
+3. **Reveal question**: the host reads the question out loud.
+4. **The face-off**: the two players in front hit the "buzzer" (in practice, whoever slaps the table first). The host picks on screen who was first. That player answers first; if the answer is not the top one, the opponent answers too. The answer higher on the board wins. The winner chooses **Play** (their team plays) or **Pass** (the board goes to the other team).
+5. **The round**: the playing team answers in turn, one player after another. The host types what the players say and presses Enter:
+    - if the answer is on the board, the tile flips and the points add up;
+    - if it is not, the team gets an **X**;
+    - if the answer fits several tiles, "Be more specific" appears, with no X;
+    - an answer that is already revealed gets an X (not paying attention, as on the show);
+    - the time-out button gives a team an X when they take too long.
+6. **The steal**: at the third X, the other team confers and gives **a single answer**. If it is on the board, they steal all the points of the round. Otherwise, the points stay with the first team.
+7. **Reveal all answers** shows what nobody guessed; then move on to the next round.
+8. After round 5, the winning team is announced. From there you can play **Fast money**: two players from the winning team answer 5 questions against the clock (20 seconds for the first, 25 for the second). The second player may not repeat the first player's answers.
 
-Butoane utile în timpul jocului:
+Useful buttons during the game:
 
-- **Undo** anulează ultimul răspuns sau X, dacă prezentatorul a greșit.
-- **Replace question** schimbă o întrebare care a mai apărut recent.
-- **End game** oprește jocul.
-- **?** (colțul din dreapta jos) arată regulile pe orice pagină.
+- **Undo** cancels the last answer or X, if the host made a mistake.
+- **Replace question** swaps a question that came up recently.
+- **End game** stops the game.
+- **?** (bottom right corner) shows the rules on every page.
 
-Răspunsurile nu trebuie scrise exact. Jocul acceptă:
+Answers do not have to be typed exactly. The game accepts:
 
-- răspunsuri fără diacritice și greșeli mici de tastare;
-- altă formă a cuvântului („geamul” = „Geamurile”);
-- regionalisme și argou („barabule” = „cartofi”, „lovele” = „bani”);
-- expresii cu același sens („dau un telefon” = „sun”).
+- answers without diacritics, and small typos;
+- another form of the word ("geamul" = "Geamurile");
+- regional words and slang ("barabule" = "cartofi", "lovele" = "bani");
+- phrases with the same meaning ("dau un telefon" = "sun").
 
-Un refresh de pagină nu pierde jocul: fiecare joc are adresa lui (`/game/...`). Sunetul se poate opri din butonul de mute.
+Refreshing the page does not lose the game: each game has its own address (`/game/...`). The sound can be turned off with the mute button.
 
-## Întrebările
+## The questions
 
-Toate întrebările sunt în `database/data/intrebari.json`. După ce modifici fișierul, rulează:
+All questions are in `database/data/intrebari.json`. After editing the file, run:
 
 ```bash
 php artisan questions:import
 ```
 
-Comanda verifică tot fișierul înainte să scrie ceva și spune exact ce e greșit. Poate rula de oricâte ori, fără să creeze duplicate. Întrebările scoase din fișier sunt dezactivate, nu șterse.
+The command checks the whole file before writing anything and says exactly what is wrong. It can run any number of times without creating duplicates. Questions removed from the file are deactivated, not deleted.
 
-Punctajele nu sunt rezultate reale de sondaj: cele românești sunt estimate. Cele marcate `protoqa` și `protoqa-adaptat` sunt traduse, respectiv adaptate, din **ProtoQA** (Boratko et al., 2020), licență [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The scores are not real survey results: the Romanian ones are estimates. Questions marked `protoqa` and `protoqa-adaptat` are translated, or adapted, from **ProtoQA** (Boratko et al., 2020), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Pentru dezvoltare
+## Development
 
 ```bash
 composer test        # Pint, PHPStan, Pest
-npm run check        # formatare și lint pentru frontend
+npm run check        # frontend formatting and lint
 npm run types:check  # TypeScript
-npm run test         # logica jocului din frontend (Vitest)
+npm run test         # frontend game logic (Vitest)
 ```
 
-Logica jocului (X-uri, furt, rotația jucătorilor, potrivirea răspunsurilor) stă în `resources/js/lib`, separat de paginile Vue din `resources/js/pages`.
+The game logic (strikes, steals, player rotation, answer matching) lives in `resources/js/lib`, separate from the Vue pages in `resources/js/pages`.

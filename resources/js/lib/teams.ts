@@ -57,7 +57,7 @@ export function randomTeamName(taken: string[]): string {
     return available[Math.floor(Math.random() * available.length)];
 }
 
-function shuffle<T>(items: T[]): T[] {
+export function shuffle<T>(items: T[]): T[] {
     const result = [...items];
 
     for (let i = result.length - 1; i > 0; i--) {

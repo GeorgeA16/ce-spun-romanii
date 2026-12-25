@@ -28,7 +28,7 @@ it('starts with two players and five questions not used in the game', function (
     finishGame();
 
     $this->post(route('games.fast-money.store', $this->game), ['player_ids' => $this->players])
-        ->assertRedirect(route('games.show', $this->game));
+        ->assertRedirect($this->game->hostUrl());
 
     $roundQuestions = $this->game->rounds()->pluck('question_id');
     $entries = $this->game->fastMoneyEntries;
@@ -45,7 +45,7 @@ it('shows the fast money page with the players in the chosen order', function ()
     finishGame();
     $this->post(route('games.fast-money.store', $this->game), ['player_ids' => array_reverse($this->players)]);
 
-    $this->get(route('games.show', $this->game))->assertInertia(fn (Assert $page) => $page
+    $this->get($this->game->hostUrl())->assertInertia(fn (Assert $page) => $page
         ->component('FastMoney')
         ->where('team.name', 'Roșii')
         ->where('players.0.id', $this->players[1])
@@ -122,7 +122,7 @@ it('shows the fast money total once the game is finished', function () {
     $this->game->fastMoneyEntries()->limit(2)->update(['points' => 30]);
     finishGame();
 
-    $this->get(route('games.show', $this->game))->assertInertia(fn (Assert $page) => $page
+    $this->get($this->game->hostUrl())->assertInertia(fn (Assert $page) => $page
         ->component('Game')
         ->where('round', null)
         ->where('fastMoney.total', 60));

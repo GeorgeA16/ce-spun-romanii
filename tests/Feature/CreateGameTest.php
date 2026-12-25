@@ -19,13 +19,13 @@ it('creates a game with two teams and their players', function () {
     ]]);
 
     $game = Game::sole();
-    $response->assertRedirect(route('games.show', $game));
+    $response->assertRedirect($game->hostUrl());
 
     expect($game->teams->pluck('name')->all())->toBe(['Sarmalele Turbate', 'Mămăliga Furioasă'])
         ->and($game->teams[0]->players->pluck('is_captain', 'name')->all())
         ->toBe(['Andrei' => true, 'Ioana' => false, 'Mihai' => false]);
 
-    $this->get(route('games.show', $game))
+    $this->get($game->hostUrl())
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Game')

@@ -544,6 +544,31 @@ export const SAME_PHRASES: [string[], string[]][] = [
     [['duce', 'nas'], ['minte']],
     [['trage', 'chiul'], ['chiuleste']],
     [['face', 'scandal'], ['cearta']],
+    // "baie" is the toilet only when you go there: "Fac baie" is a bath.
+    [
+        ['merge', 'baie'],
+        ['merge', 'toaleta'],
+    ],
+    [
+        ['merge', 'toaleta'],
+        ['merge', 'baie'],
+    ],
+    [
+        ['vrea', 'baie'],
+        ['vrea', 'toaleta'],
+    ],
+    [
+        ['vrea', 'toaleta'],
+        ['vrea', 'baie'],
+    ],
+    [
+        ['pauza', 'baie'],
+        ['pauza', 'toaleta'],
+    ],
+    [
+        ['pauza', 'toaleta'],
+        ['pauza', 'baie'],
+    ],
 ];
 
 /**

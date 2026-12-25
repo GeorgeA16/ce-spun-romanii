@@ -7,12 +7,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * @property int $id
  * @property string $uuid
  * @property GameStatus $status
  * @property int $current_round
+ * @property string|null $host_key
  */
 #[Fillable(['status', 'current_round'])]
 class Game extends Model
@@ -22,15 +26,78 @@ class Game extends Model
     /** One entry per round: the last two rounds are worth double and triple points. */
     public const array MULTIPLIERS = [1, 1, 1, 2, 3];
 
+    /** Every game has at least this many spicy questions among its rounds. */
+    public const int SPICY_QUESTIONS = 2;
+
+    public const int FAST_MONEY_QUESTIONS = 5;
+
     /** @return list<int> */
     public static function multipliers(): array
     {
         return self::MULTIPLIERS;
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (Game $game) {
+            $game->host_key ??= Str::random(32);
+        });
+    }
+
+    /** The presenter's page: the only one that can change the game. */
+    public function hostUrl(): string
+    {
+        return route('games.host', ['game' => $this, 'key' => (string) $this->host_key]);
+    }
+
+    /** Lets this browser run the game, after it opened the presenter's link. */
+    public function allowHost(Request $request): void
+    {
+        $request->session()->put("hosting.{$this->uuid}", true);
+    }
+
+    public function isHostedBy(Request $request): bool
+    {
+        return $request->session()->get("hosting.{$this->uuid}") === true;
+    }
+
     public function isCurrent(Round $round): bool
     {
         return $this->status === GameStatus::Playing && $round->number === $this->current_round;
+    }
+
+    /**
+     * Starts fast money for two players with five questions not used in the game.
+     * Returns false when the bank has no five questions left.
+     *
+     * @param  array<int, int>  $players
+     */
+    public function startFastMoney(array $players): bool
+    {
+        $questions = Question::available()
+            ->whereNotIn('id', $this->rounds()->select('question_id'))
+            ->limit(self::FAST_MONEY_QUESTIONS)
+            ->pluck('id');
+
+        if ($questions->count() < self::FAST_MONEY_QUESTIONS) {
+            return false;
+        }
+
+        DB::transaction(function () use ($players, $questions) {
+            foreach ($players as $playerId) {
+                foreach ($questions as $questionId) {
+                    $this->fastMoneyEntries()->create([
+                        'player_id' => $playerId,
+                        'question_id' => $questionId,
+                    ]);
+                }
+            }
+
+            Question::whereIn('id', $questions)->update(['last_used_game' => $this->id]);
+            $this->update(['status' => GameStatus::FastMoney]);
+        });
+
+        return true;
     }
 
     /** @return list<string> */

@@ -7,6 +7,8 @@ const props = defineProps<{
     total: number;
     multiplier: number;
     players: { name: string; team: string }[];
+    /** On the players' screen: no countdown, no Skip, the presenter closes it. */
+    passive?: boolean;
 }>();
 
 const emit = defineEmits<{ done: [] }>();
@@ -30,6 +32,10 @@ function close() {
 }
 
 onMounted(() => {
+    if (props.passive) {
+        return;
+    }
+
     timer = setInterval(() => {
         left.value--;
 
@@ -83,7 +89,7 @@ onBeforeUnmount(() => clearInterval(timer));
                 </template>
             </div>
 
-            <p class="text-ink-muted" aria-live="off">
+            <p v-if="!passive" class="text-ink-muted" aria-live="off">
                 Starting in
                 <span class="font-semibold text-white tabular-nums">{{
                     left
@@ -92,7 +98,7 @@ onBeforeUnmount(() => clearInterval(timer));
             </p>
         </div>
 
-        <template #actions>
+        <template v-if="!passive" #actions>
             <button type="button" class="btn-gold" @click="close">Skip</button>
         </template>
     </BaseModal>

@@ -306,6 +306,17 @@ const CASES: [number, string, string | null][] = [
     [472, 'se laudă', 'Se lăudă'],
     [17, 'mă joc pe calculator', 'Mă joc'],
 
+    // "baie" for the toilet, only where you go to it
+    [330, 'să meargă la baie', 'Să meargă la toaletă'],
+    [330, 'să se spele', 'Să se spele'],
+    [91, 'merg la toaletă', 'Merg la baie'],
+    [492, 'vreau la toaletă', 'Mă duc la baie'],
+    [492, 'mă duc la baie', 'Mă duc la baie'],
+    [284, 'pauză de baie', 'Pauză pentru toaletă'],
+    [284, 'nu poate merge la baie', 'Pauză pentru toaletă'],
+    [170, 'fac baie', 'Fac baie'],
+    [32, 'fac baie', 'Fac un duș'],
+
     // wrong: other words that look alike
     [108, 'câine', null],
     [472, 'cană', null],

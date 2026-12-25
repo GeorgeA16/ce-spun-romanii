@@ -19,9 +19,11 @@ class RoundController extends Controller
         abort_unless($game->isCurrent($round), 409);
         abort_if($round->events()->exists(), 409);
 
-        $question = Question::available()
-            ->whereNotIn('id', $game->rounds()->pluck('question_id'))
-            ->first();
+        $used = $game->rounds()->pluck('question_id');
+
+        // The same tone, so the game keeps its spicy questions.
+        $question = Question::available()->whereNotIn('id', $used)->where('tone', $round->question->tone)->first()
+            ?? Question::available()->whereNotIn('id', $used)->first();
 
         if ($question !== null) {
             DB::transaction(function () use ($game, $round, $question) {
@@ -30,7 +32,7 @@ class RoundController extends Controller
             });
         }
 
-        return to_route('games.show', $game);
+        return redirect($game->hostUrl());
     }
 
     /** Records the result worked out by the board and moves on to the next round. */
@@ -60,6 +62,6 @@ class RoundController extends Controller
                 : ['current_round' => $round->number + 1]);
         });
 
-        return to_route('games.show', $game);
+        return redirect($game->hostUrl());
     }
 }

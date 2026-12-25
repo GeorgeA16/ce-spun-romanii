@@ -50,6 +50,11 @@
     .btn-quiet {
         @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-tile-line bg-panel px-4 text-sm font-semibold text-ink transition-colors hover:border-captain disabled:opacity-50;
     }
+
+    /* Testing shortcuts, shown only locally. */
+    .btn-dev {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-dashed border-ink-soft px-4 text-sm font-semibold text-ink-soft transition-colors hover:border-captain hover:text-white disabled:opacity-50;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

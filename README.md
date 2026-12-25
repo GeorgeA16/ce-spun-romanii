@@ -1,6 +1,6 @@
 # Ce spun românii?
 
-A browser party game in the style of the TV show "Ce spun românii?" (the Romanian Family Feud). It is played on one screen, a laptop or a TV: two teams, and a host who holds the mouse and types the answers. The interface is in English; the questions and answers are in Romanian (546 questions).
+A browser party game in the style of the TV show "Ce spun românii?" (the Romanian Family Feud). It is played on a laptop connected to a TV or projector: two teams, and a host who holds the mouse and types the answers. The host has their own page with every control; the players watch a separate screen. The interface is in English; the questions and answers are in Romanian (546 questions).
 
 Built with Laravel, Inertia, Vue 3, Tailwind CSS and SQLite. No account, login or internet connection is needed once it is installed.
 
@@ -43,7 +43,13 @@ composer run dev
 
 Then open **http://localhost:8001** in a browser. Stop it with `Ctrl+C`.
 
-To play on a TV, put the browser in full screen (`F11`).
+The game uses two screens on the same laptop: the presenter's page on the laptop, and the players' screen on a TV or projector connected as an extended display.
+
+1. Start a game: you land on the presenter's page.
+2. Click **Player screen**: it opens in a new window. Drag that window to the TV or projector and put it in full screen (`F11`).
+3. Play from the presenter's page. The players' screen has no buttons: it shows the board, the points, the X's and the result, and never an answer that was not guessed.
+
+Both windows must stay open in the same browser on the same laptop. The presenter's address contains a secret key: only that window can change the game.
 
 ## How to play
 
@@ -51,7 +57,7 @@ To play on a TV, put the browser in full screen (`F11`).
     - **Default teams**: type the team names, the captains and the members (2–8 players per team);
     - **Randomize teams**: type 4–16 names, and the game splits them randomly into two teams.
 2. **Start game**. The game has **5 rounds**: rounds 1–3 are normal, round 4 scores double and round 5 triple. Before each round, the game shows who comes forward from each team.
-3. **Reveal question**: the host reads the question out loud.
+3. **Reveal question**: each game has at least two spicy questions among its 5 rounds. The host reads the question out loud. The players' screen shows it only after the face-off, once a team plays the board.
 4. **The face-off**: the two players in front hit the "buzzer" (in practice, whoever slaps the table first). The host picks on screen who was first. That player answers first; if the answer is not the top one, the opponent answers too. The answer higher on the board wins. The winner chooses **Play** (their team plays) or **Pass** (the board goes to the other team).
 5. **The round**: the playing team answers in turn, one player after another. The host types what the players say and presses Enter:
     - if the answer is on the board, the tile flips and the points add up;
@@ -62,9 +68,12 @@ To play on a TV, put the browser in full screen (`F11`).
 6. **The steal**: at the third X, the other team confers and gives **a single answer**. If it is on the board, they steal all the points of the round. Otherwise, the points stay with the first team.
 7. **Reveal all answers** shows what nobody guessed; then move on to the next round.
 8. After round 5, the winning team is announced. From there you can play **Fast money**: two players from the winning team answer 5 questions against the clock (20 seconds for the first, 25 for the second). The second player may not repeat the first player's answers.
+    - **All answers** (host only) lists the 5 questions with all their answers and points.
+    - **Hide <name>'s answers** hides the first player's answers and points, on both screens, while the second player plays.
 
 Useful buttons during the game:
 
+- **Show answers** shows the host every answer of the question, greyed out. The players' screen never shows them.
 - **Undo** cancels the last answer or X, if the host made a mistake.
 - **Replace question** swaps a question that came up recently.
 - **End game** stops the game.
@@ -77,7 +86,7 @@ Answers do not have to be typed exactly. The game accepts:
 - regional words and slang ("barabule" = "cartofi", "lovele" = "bani");
 - phrases with the same meaning ("dau un telefon" = "sun").
 
-Refreshing the page does not lose the game: each game has its own address (`/game/...`). The sound can be turned off with the mute button.
+Refreshing either window does not lose the game: each game has its own address (`/game/...`). The sound can be turned off with the mute button.
 
 ## The questions
 
@@ -101,3 +110,11 @@ npm run test         # frontend game logic (Vitest)
 ```
 
 The game logic (strikes, steals, player rotation, answer matching) lives in `resources/js/lib`, separate from the Vue pages in `resources/js/pages`.
+
+### Testing shortcuts
+
+With `APP_ENV=local`, a few dashed buttons help you test quickly; they are hidden, and the route answers 404, in any other environment:
+
+- **Fill teams** (Prepare game): sample team names and players. In Randomize teams mode it also splits them.
+- **Skip round** (presenter): a random team wins every answer of the round.
+- **Skip to fast money** (presenter): the rounds left go to the leading team, and fast money starts with that team's first two players.

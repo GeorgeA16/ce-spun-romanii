@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import GameTitle from '@/components/GameTitle.vue';
 import PlayerList from '@/components/PlayerList.vue';
 import TeamCard from '@/components/TeamCard.vue';
 import GameLayout from '@/layouts/GameLayout.vue';
+import { samplePlayers, sampleTeams } from '@/lib/dev';
 import {
     emptyTeam,
     MIN_PLAYERS,
@@ -61,6 +62,23 @@ function randomizeName(team: TeamSetup) {
     team.name = randomTeamName(
         teams.value[mode.value].map((other) => other.name),
     );
+}
+
+const devTools = computed(() => usePage().props.devTools);
+
+/** Testing shortcut: fills the current mode with sample players. */
+function fillTeams() {
+    form.cancel();
+
+    if (mode.value === 'default') {
+        teams.value.default = sampleTeams();
+
+        return;
+    }
+
+    players.value = samplePlayers(8);
+    randomizeTeams();
+    teams.value.randomize.forEach((team) => randomizeName(team));
 }
 
 function submit() {
@@ -130,6 +148,14 @@ function submit() {
                 <div
                     class="flex flex-wrap items-center justify-center gap-x-6 gap-y-5"
                 >
+                    <button
+                        v-if="devTools"
+                        type="button"
+                        class="btn-dev"
+                        @click="fillTeams"
+                    >
+                        Fill teams
+                    </button>
                     <button
                         v-if="mode === 'randomize' && hasSplit"
                         type="button"

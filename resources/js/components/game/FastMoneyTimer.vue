@@ -4,6 +4,9 @@ import { playSound } from '@/lib/effects';
 
 const props = defineProps<{ seconds: number }>();
 
+/** Every second, for the players' screen. */
+const emit = defineEmits<{ change: [left: number, running: boolean] }>();
+
 const left = ref(props.seconds);
 const running = ref(false);
 let timer: ReturnType<typeof setInterval> | undefined;
@@ -38,6 +41,10 @@ function reset() {
 
 // The second player gets a fresh clock.
 watch(() => props.seconds, reset);
+
+watch([left, running], () => emit('change', left.value, running.value), {
+    immediate: true,
+});
 
 onUnmounted(stop);
 </script>

@@ -20,6 +20,8 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            /** Testing shortcuts, shown only locally. */
+            devTools: boolean;
             [key: string]: unknown;
         };
     }

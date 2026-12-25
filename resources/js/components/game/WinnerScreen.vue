@@ -17,6 +17,8 @@ const props = defineProps<{
     }[];
     /** Null until the fast money round is played. */
     fastMoney: { total: number } | null;
+    /** The presenter's buttons; the players' screen only shows the result. */
+    controls: boolean;
 }>();
 
 const ranked = computed(() =>
@@ -131,7 +133,7 @@ onMounted(() => {
             <span class="text-gold">{{ fastMoney.total }} points</span>
         </p>
 
-        <div class="flex flex-wrap justify-center gap-4">
+        <div v-if="controls" class="flex flex-wrap justify-center gap-4">
             <button
                 v-if="winner && !fastMoney && winner.players.length >= 2"
                 type="button"

@@ -73,7 +73,7 @@ it('only accepts answers of the round question', function () {
 
 it('gives the round points to the winner and moves on', function () {
     $this->post(roundUrl('end'), ['winning_team_id' => $this->blue->id, 'points' => 80, 'is_steal' => true])
-        ->assertRedirect(route('games.show', $this->game));
+        ->assertRedirect($this->game->hostUrl());
 
     expect($this->blue->fresh()->score)->toBe(80)
         ->and($this->red->fresh()->score)->toBe(0)
@@ -129,14 +129,14 @@ it('ends the game early', function () {
 
     expect($this->game->fresh()->status)->toBe(GameStatus::Finished);
 
-    $this->get(route('games.show', $this->game))
+    $this->get($this->game->hostUrl())
         ->assertInertia(fn ($page) => $page->where('game.status', 'finished')->where('round', null));
 });
 
 it('shows the events so a refresh resumes the round', function () {
     $this->post(roundUrl('events.store'), ['type' => 'strike', 'team_id' => $this->red->id]);
 
-    $this->get(route('games.show', $this->game))
+    $this->get($this->game->hostUrl())
         ->assertInertia(fn ($page) => $page->where('round.events.0', [
             'type' => 'strike', 'answerId' => null, 'teamId' => $this->red->id,
         ]));

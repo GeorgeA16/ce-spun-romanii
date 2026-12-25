@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\GameStatus;
+use App\Enums\QuestionTone;
 use App\Http\Requests\StoreGameRequest;
 use App\Models\Answer;
 use App\Models\FastMoneyEntry;
@@ -12,6 +13,7 @@ use App\Models\Question;
 use App\Models\RoundEvent;
 use App\Models\Team;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -25,7 +27,12 @@ class GameController extends Controller
         $teams = $request->validated('teams');
         $multipliers = Game::multipliers();
 
-        $questions = Question::available()->limit(count($multipliers))->pluck('id');
+        // At least two spicy questions, the rest from the whole bank, shuffled.
+        $spicy = Question::available()->where('tone', QuestionTone::Spicy)->limit(Game::SPICY_QUESTIONS)->pluck('id');
+        $questions = $spicy
+            ->merge(Question::available()->whereNotIn('id', $spicy)->limit(count($multipliers) - $spicy->count())->pluck('id'))
+            ->shuffle()
+            ->values();
 
         if ($questions->count() < count($multipliers)) {
             throw ValidationException::withMessages([
@@ -58,11 +65,24 @@ class GameController extends Controller
             return $game;
         });
 
-        return to_route('games.show', $game);
+        $game->allowHost($request);
+
+        return redirect($game->hostUrl());
     }
 
+    /** The players' screen, on the projector: no controls, no answers. */
     public function show(Game $game): Response
     {
+        return Inertia::render('Display', ['game' => ['uuid' => $game->uuid]]);
+    }
+
+    /** The presenter's page, opened with the secret link. */
+    public function host(Request $request, Game $game, string $key): Response
+    {
+        abort_unless(hash_equals((string) $game->host_key, $key), 404);
+
+        $game->allowHost($request);
+
         if ($game->status === GameStatus::FastMoney) {
             return $this->showFastMoney($game);
         }
@@ -144,6 +164,6 @@ class GameController extends Controller
         $game->update(['status' => GameStatus::Finished]);
         $game->teams()->update(['is_playing' => false]);
 
-        return to_route('games.show', $game);
+        return redirect($game->hostUrl());
     }
 }

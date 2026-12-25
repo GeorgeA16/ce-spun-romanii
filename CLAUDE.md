@@ -14,8 +14,11 @@ Dezvoltatorul este foarte familiar cu Laravel. Preferă soluții simple, fără 
 - **Confetti** la ecranul de câștigător: `canvas-confetti`.
 - **Bază de date:** SQLite (MySQL doar dacă aplicația ajunge online).
 - **Fără panou de admin** (nu Filament, nu altceva) și **fără login / autentificare**.
-- **Fără WebSockets** pentru moment. Eventual mai târziu: Laravel Reverb pentru un ecran separat de prezentator.
-- Jocul este legat de sesiunea Laravel sau de un UUID în URL (`/game/{uuid}`), ca un refresh să reia jocul activ. Pe rutele care creează jocuri: `throttle`.
+- **Două ecrane, fără login și fără WebSockets.** Laptopul prezentatorului e conectat la un videoproiector (ecran extins); ambele ferestre rulează în același browser:
+    - **Prezentator:** `/game/{uuid}/host/{key}` (pagina `Game` sau `FastMoney`), cu toate comenzile. `key` e `games.host_key`, generat la crearea jocului. Deschiderea linkului pune `hosting.{uuid}` în sesiune, iar toate rutele care schimbă jocul au middleware-ul `host` (`EnsureGameHost`, 403 fără sesiune). După Start game, redirect aici.
+    - **Jucători (proiector):** `/game/{uuid}` (pagina `Display`), deschis din butonul **Player screen**. Nu are nicio acțiune: nici butoane, nici „?". Primește de la fereastra prezentatorului, prin `BroadcastChannel` (`resources/js/lib/display.ts`), o „fotografie" a ce au voie jucătorii să vadă. Răspunsurile neghicite nu sunt trimise niciodată. La deschidere sau refresh cere starea; fără fereastra prezentatorului deschisă arată un mesaj de așteptare.
+    - Sunetele se aud din fereastra prezentatorului (aceeași ieșire audio); X-ul mare, modalele și confetti apar și pe proiector.
+- Un refresh reia jocul activ: starea se reface din `round_events`, iar proiectorul primește din nou starea. Pe rutele care creează jocuri: `throttle`.
 - **Starea rundei stă în browser** (reacție instantanee), și se salvează în baza de date la fiecare acțiune importantă (răspuns, X, final de rundă, final de joc).
 - **Verificarea răspunsurilor se face în JavaScript**, pe răspunsurile rundei curente: fără diacritice, litere mici, sinonime, toleranță mică la greșeli de tastare. Serverul doar înregistrează rezultatul.
 - **Potrivirea răspunsurilor** (`resources/js/lib/matching.ts`, listele de cuvinte în `resources/js/lib/lexicon.ts`):
@@ -24,7 +27,7 @@ Dezvoltatorul este foarte familiar cu Laravel. Preferă soluții simple, fără 
     - „nu" contează mereu („nu mănâncă" ≠ „Mănâncă!");
     - terminațiile: articolele, pluralul și formele verbului se scot din cuvânt, cu alternanțele ea/e și oa/o („geamul" = „Geamurile", „ferestrele" = „Fereastră", „citește" = „Citesc", „pleacă" = „Plec", „ne certăm" = „Se ceartă"); la rădăcini scurte terminația contează („măr" ≠ „mare", „gât" ≠ „gata", „bărbați" ≠ „barbă");
     - lexiconul citește un cuvânt ca altul (`SAME_WORDS`): regionalisme („barabule" = „cartofi", „pită", „curechi"), argou („lovele" = „bani", „gabor", „criță", „țoale"), forme de chat („nush", „pt", „tb"), pluraluri și verbe neregulate („copii", „oile", „deschis" = „deschide", „iau" = „ia"), numere („cinci" = „5"); și cuvintele englezești uzuale (`ENGLISH_WORDS`: „pui crispy" = „Pui crocant");
-    - expresii cu același sens (`SAME_PHRASES`, `READ_TOGETHER`): „dau un telefon" = „sun", „fac de mâncare" = „gătesc", „trag o țigară" = „fumez", „mă duc" = „merg" (dar nu „îl duc");
+    - expresii cu același sens (`SAME_PHRASES`, `READ_TOGETHER`): „dau un telefon" = „sun", „fac de mâncare" = „gătesc", „trag o țigară" = „fumez", „mă duc" = „merg" (dar nu „îl duc"); „merg/vreau la baie", „pauză de baie" = „toaletă" (dar „Fac baie" rămâne baie);
     - greșeli de tastare: prima literă trebuie să fie aceeași; la cuvinte sub 6 litere doar două litere inversate („porsop" = „Prosop", dar „doare" ≠ „doarme"), 6–8 litere o greșeală, de la 9 litere două;
     - ordinea cuvintelor nu contează.
 
@@ -34,6 +37,7 @@ Dezvoltatorul este foarte familiar cu Laravel. Preferă soluții simple, fără 
 - **Furtul:** după al treilea X, cealaltă echipă are **un singur răspuns**; dacă e pe tabel, ia toate punctele rundei (inclusiv cele ghicite de prima echipă). La al doilea X apare 3 secunde un modal care anunță cealaltă echipă că se poate sfătui.
 - **Multiplicatori ficși:** rundele 1–3 normale, runda 4 ×2, runda 5 ×3 (`Game::MULTIPLIERS`).
 - **Undo** pentru ultimul X sau răspuns (șterge ultimul `round_event`).
+- **Show answers** (doar pe pagina prezentatorului): arată toate răspunsurile întrebării, estompate, înainte să fie ghicite. Proiectorul nu le vede.
 
 ## Design: stilul A, „Studio TV"
 
@@ -55,7 +59,7 @@ Fonturi: **Baloo 2** (titluri, cifre, butoane mari; 600/800) și **Inter** (rest
 | Text secundar                                        | `#B9C3E3`, `#9AA7D1`                                  |
 | Roșu X                                               | `#E5484D` (accent text pericol `#FF8A7A` / `#FF9A8B`) |
 
-Forme: titlul în „pastilă" cu chenar auriu, butoane rotunjite complet (pill) pentru acțiunile mari, colțuri 12–24px la carduri și inputuri. Căsuță de răspuns dezvăluită: fundal auriu, text majuscule, punctajul într-un pătrat închis în dreapta. Butonul „?" (reguli) apare **în colțul dreapta jos al fiecărei pagini** și deschide un modal cu regulile. Lasă loc în layout ca să nu acopere alte butoane.
+Forme: titlul în „pastilă" cu chenar auriu, butoane rotunjite complet (pill) pentru acțiunile mari, colțuri 12–24px la carduri și inputuri. Căsuță de răspuns dezvăluită: fundal auriu, text majuscule, punctajul într-un pătrat închis în dreapta. Butonul „?" (reguli) apare **în colțul dreapta jos al fiecărei pagini** (mai puțin ecranul jucătorilor) și deschide un modal cu regulile. Lasă loc în layout ca să nu acopere alte butoane.
 
 Accesibilitate: butoane reale (`<button>`, `<a>`), `aria-label` pe butoanele cu icoane, contrast minim 4.5:1 pentru text, țintă de atingere ≥ 44px, respectă `prefers-reduced-motion`.
 
@@ -87,10 +91,10 @@ Modal de 10 secunde (cu buton Skip): numărul rundei, jucătorul din echipa 1 vs
 
 ### 4. Runda
 
-- Mai întâi se vede doar un buton mare **Reveal question**, care apoi este înlocuit de întrebare. În timpul jocului există **Replace question** (în caz că întrebarea a mai fost recent).
+- Mai întâi se vede doar un buton mare **Reveal question**, care apoi este înlocuit de întrebare. Pe proiector întrebarea apare abia după duel, când o echipă a ales Play sau Pass; până atunci se vede „Face-off!" și cine iese în față. În timpul jocului există **Replace question** (în caz că întrebarea a mai fost recent).
 - Pagina: întrebarea sus într-un box, sub ea punctajul rundei, la mijloc tabelul de răspunsuri (2 coloane, 5 rânduri, 10 locuri, rândurile nefolosite rămân goale), dedesubt un input pentru răspunsul ghicit. În stânga echipa 1 (nume, scor total, X-uri acumulate), în dreapta echipa 2.
 - **Duelul (face-off)**, după Reveal question: un modal care se închide doar alegând cine a apăsat primul pe buzzer. Acela răspunde primul; dacă nimerește locul 1, câștigă direct. Altfel răspunde și adversarul, iar câștigă răspunsul mai sus în clasament. Dacă greșesc amândoi, răspund următorii doi jucători, fără un nou buzz: începe tot echipa care a apăsat prima pe buzzer. Câștigătorul alege **Play** sau **Pass**. Greșelile din duel arată X-ul, dar nu se numără la cele 3; punctele răspunsurilor găsite în duel intră în punctajul rundei. Logica stă în `resources/js/lib/round.ts`.
-- **Cine răspunde:** duelul din runda N începe cu jucătorul N din fiecare echipă (runda 1: căpitanii); la o dublă ratare vin următorii, niciodată înapoi la căpitan; la capătul listei se reia de la început. Echipa care joacă răspunde pe rând, începând cu jucătorul **de după** ultimul din duel (și când a primit tabelul prin Pass). La furt decide echipa.
+- **Cine răspunde:** duelul din runda N începe cu jucătorul N din fiecare echipă (runda 1: căpitanii); la o dublă ratare vin următorii, niciodată înapoi la căpitan; la capătul listei se reia de la început. După duel, echipa care joacă își alege singură ordinea: nu se mai afișează cine răspunde (nici pe tabel, nici pe proiector). La furt decide echipa.
 - Răspuns greșit al echipei care joacă: X mare pe tot ecranul și un X în plus la echipă.
 - La **3 X-uri** într-o rundă apare un modal amuzant, în engleză, de forma „Ghinion, _{Team A}_! _{Team B}_, your chance to steal the points". Jocul trece la cealaltă echipă; dacă ghicește, **fură punctele**, altfel punctele rămân la prima echipă.
 - **Reveal all answers** arată pe rând răspunsurile neghicite; apoi se poate trece la runda următoare.
@@ -113,13 +117,17 @@ Pornește din ecranul de final („Play fast money", doar dacă o echipă a câ�
 Tabel: întrebare | răspuns jucător 1 | punctaj | răspuns jucător 2 | punctaj.
 
 - **Reveal questions** arată toate întrebările desemnate.
+- **All answers** (doar la prezentator) deschide un modal cu cele 5 întrebări, toate răspunsurile lor și punctajele.
 - **Start timer**: 20 de secunde pentru primul jucător, 25 pentru al doilea (ultimele 5 secunde fac tic, la final buzzer).
 - Se răspunde pe rând, întrebările în ordine; **Pass** sare peste o întrebare; × șterge un răspuns ca să fie reintrodus.
 - Buton care **ascunde răspunsurile primului jucător** (și punctele lui: în locul totalului se vede doar punctajul celui de-al doilea), ca al doilea să nu le vadă.
 - Dacă al doilea repetă un răspuns al primului (același răspuns de pe tabel sau aceleași cuvinte), sunet de răspuns repetat + animație, răspunsul nu se înregistrează.
 - La final: totalul și „Finish the game"; ecranul de final arată și punctele din runda rapidă. Pragul de premiu (ex. 200) nu e implementat (neconfirmat).
+- Pe proiector: cronometrul mare, totalul și tabelul cu răspunsurile date (textul de pe tabel când se potrivește) și punctele, fără textul întrebărilor (le citește prezentatorul). Butonul care ascunde răspunsurile primului jucător le ascunde și pe proiector.
 
 ### 8. Fără repetarea întrebărilor
+
+Fiecare joc are **minimum 2 întrebări picante** în cele 5 runde (`Game::SPICY_QUESTIONS`), puse în ordine aleatorie; „Replace question" ia o întrebare cu același ton. Runda rapidă alege întrebările fără să țină cont de ton.
 
 O întrebare apărută într-un joc nu mai apare câteva jocuri. Implementare: `questions.last_used_game` (număr sau id); la pornirea jocului se aleg întrebările cu `last_used_game` cel mai vechi (sau NULL), amestecate. Când toate au fost folosite, ciclul se resetează. „Replace question" ia pur și simplu următoarea întrebare disponibilă.
 
@@ -130,7 +138,7 @@ Nu le implementa fără să întrebi:
 - Click manual pe o căsuță ca să fie dezvăluită (pentru răspunsurile corecte pe care potrivirea automată nu le prinde).
 - Prag de puncte pentru marele premiu la runda rapidă (ex. 200).
 - Comutator „Family mode" care ascunde întrebările marcate `picant`.
-- Ecran separat pentru prezentator (mai târziu, cu Laravel Reverb).
+- Ecranul jucătorilor pe alt dispozitiv decât laptopul prezentatorului (ar cere polling sau Laravel Reverb).
 
 ## Baza de date
 
@@ -138,7 +146,7 @@ Nu le implementa fără să întrebi:
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | `questions`          | id, text, sursa, ton (`normal`/`picant`), activ, last_used_game                                      |
 | `answers`            | id, question_id, text, puncte, ordine, `synonyms` (JSON)                                             |
-| `games`              | uuid, status (`setup`/`playing`/`fast_money`/`finished`), runda curentă                              |
+| `games`              | uuid, host_key, status (`setup`/`playing`/`fast_money`/`finished`), runda curentă                    |
 | `teams`              | game_id, nume, scor, is_playing                                                                      |
 | `players`            | team_id, nume, is_captain, runde jucate                                                              |
 | `rounds`             | game_id, număr, question_id, multiplicator, echipa care joacă, is_steal, echipa câștigătoare, puncte |
@@ -175,9 +183,17 @@ Format (546 de întrebări, în jur de 6.700 de sinonime):
 - `ton`: câmpul apare doar la întrebările cu umor picant (`"picant"`). Lipsa lui înseamnă normal.
 - **Punctajele nu sunt date reale** (cele românești sunt estimări). Ideal ar fi ca, în timp, să fie înlocuite cu rezultate de sondaj; poate un mod „sondaj" în joc.
 
+## Scurtături de test
+
+Doar cu `APP_ENV=local` (prop-ul partajat `devTools`, `DevController::enabled()`), butoane cu chenar punctat; în alt mediu sunt ascunse, iar ruta răspunde 404:
+
+- **Fill teams** (Prepare game): nume de echipe și jucători de probă (`resources/js/lib/dev.ts`); la Randomize teams îi și împarte.
+- **Skip round** (prezentator): o echipă aleasă aleatoriu ia toate punctele rundei (prin ruta obișnuită `end`).
+- **Skip to fast money** (prezentator, `POST /game/{uuid}/dev/fast-money`): rundele rămase merg la echipa din frunte (10 × multiplicator), apoi pornește runda rapidă cu primii doi jucători ai ei (`Game::startFastMoney`, folosit și de `FastMoneyController`).
+
 ## Convenții
 
 - Banca de întrebări stă în `database/data/intrebari.json`; atribuirea ProtoQA e în `README.md`.
-- Teste Pest pentru server (import, crearea jocului, salvarea rundelor, runda rapidă) în `tests/Feature`; teste Vitest pentru logica jocului din `resources/js/lib` (`round`, `teams`, `fastMoney`, `matching`, plus `matching.bank.test.ts` pe banca reală). Rulează `composer test` și `npx vp test run`.
+- Teste Pest pentru server (import, crearea jocului, salvarea rundelor, runda rapidă) în `tests/Feature`; teste Vitest pentru logica jocului din `resources/js/lib` (`round`, `teams`, `fastMoney`, `matching`, `dev`, plus `matching.bank.test.ts` pe banca reală). Rulează `composer test` și `npx vp test run`.
 - Păstrează logica jocului (X-uri, furt, rotația jucătorilor) separat de componentele Vue, într-un modul sau un composable testabil.
 - Nu adăuga autentificare, panouri de admin sau pachete mari fără acordul dezvoltatorului.

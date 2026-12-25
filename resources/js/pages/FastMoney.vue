@@ -8,6 +8,8 @@ import FastMoneyTimer from '@/components/game/FastMoneyTimer.vue';
 import MuteButton from '@/components/MuteButton.vue';
 import GameLayout from '@/layouts/GameLayout.vue';
 import { save, saved, saveFailed } from '@/lib/api';
+import { useDisplayHost } from '@/lib/display';
+import type { FastMoneyCell, DisplayState } from '@/lib/display';
 import { loadSounds, playSound, prefersReducedMotion } from '@/lib/effects';
 import {
     boardIndex,
@@ -17,7 +19,7 @@ import {
     totalPoints,
 } from '@/lib/fastMoney';
 import type { FastAnswer, FastEntry } from '@/lib/fastMoney';
-import { finish } from '@/routes/games';
+import { finish, show as playerScreen } from '@/routes/games';
 import { update } from '@/routes/games/fast-money';
 
 type Question = { id: number; text: string; answers: FastAnswer[] };
@@ -36,6 +38,9 @@ const questionsShown = ref(entries.value.some((e) => e.answer !== null));
 const guess = ref('');
 const message = ref('');
 const finishModal = ref(false);
+
+/** Every question with its answers and points, for the presenter only. */
+const answersModal = ref(false);
 const finishing = ref(false);
 const guessInput = ref<HTMLInputElement>();
 
@@ -88,6 +93,50 @@ const prompt = computed(() => {
 
     return `${player}: question ${turn.value.question + 1} of ${props.questions.length}`;
 });
+
+const timer = ref({ left: 0, running: false });
+
+function cellFor(playerIndex: number, questionIndex: number): FastMoneyCell {
+    const entry = entryOf(playerIndex, questionIndex);
+    const active =
+        turn.value?.player === playerIndex &&
+        turn.value.question === questionIndex;
+
+    if (entry.answer === null) {
+        return { answer: null, points: null, active };
+    }
+
+    if (playerIndex === 0 && hideFirst.value) {
+        return { answer: '• • • • •', points: null, active };
+    }
+
+    return {
+        answer:
+            matchedText(playerIndex, questionIndex) || entry.answer || 'Pass',
+        points: entry.points,
+        active,
+    };
+}
+
+/** What the projector shows: the answers given, the points and the clock. */
+const displayState = computed<DisplayState>(() => ({
+    screen: 'fastMoney',
+    team: props.team.name,
+    players: props.players.map((p) => p.name),
+    rows: props.questions.map((_, q) =>
+        props.players.map((__, p) => cellFor(p, q)),
+    ),
+    totalLabel: hideFirst.value ? props.players[1].name : 'Total',
+    total: hideFirst.value ? secondPoints.value : total.value,
+    timer: timer.value,
+    status: done.value
+        ? `${props.team.name} scored ${total.value} points in fast money!`
+        : questionsShown.value
+          ? prompt.value
+          : '',
+}));
+
+useDisplayHost(props.game.uuid, () => displayState.value);
 
 async function focusGuess() {
     await nextTick();
@@ -244,6 +293,20 @@ onMounted(() => {
                 </div>
 
                 <div class="flex flex-wrap gap-2.5">
+                    <a
+                        :href="playerScreen(game.uuid).url"
+                        target="ce-spun-romanii-players"
+                        class="btn-quiet"
+                    >
+                        Player screen
+                    </a>
+                    <button
+                        type="button"
+                        class="btn-quiet"
+                        @click="answersModal = true"
+                    >
+                        All answers
+                    </button>
                     <MuteButton />
                     <button
                         type="button"
@@ -266,7 +329,10 @@ onMounted(() => {
 
             <main class="mx-auto flex w-full max-w-6xl flex-col gap-5">
                 <div class="flex flex-wrap items-center justify-between gap-5">
-                    <FastMoneyTimer :seconds="TIMERS[activePlayer]" />
+                    <FastMoneyTimer
+                        :seconds="TIMERS[activePlayer]"
+                        @change="(left, running) => (timer = { left, running })"
+                    />
 
                     <div
                         class="flex items-baseline gap-2.5 rounded-xl bg-gold px-5 py-1 text-night"
@@ -491,6 +557,52 @@ onMounted(() => {
                 </div>
             </main>
         </div>
+
+        <BaseModal v-model="answersModal" title="All answers">
+            <ol class="flex flex-col gap-5">
+                <li
+                    v-for="(question, q) in questions"
+                    :key="question.id"
+                    class="flex flex-col gap-2"
+                >
+                    <h3
+                        class="font-display text-xl leading-snug font-bold text-white"
+                    >
+                        {{ q + 1 }}. {{ question.text }}
+                    </h3>
+                    <ol class="flex flex-col gap-1.5">
+                        <li
+                            v-for="(answer, a) in question.answers"
+                            :key="a"
+                            class="flex items-center gap-3 rounded-xl bg-night px-3 py-2"
+                        >
+                            <span class="w-5 text-sm font-bold text-ink-muted">
+                                {{ a + 1 }}
+                            </span>
+                            <span
+                                class="flex-1 font-semibold text-ink uppercase"
+                            >
+                                {{ answer.text }}
+                            </span>
+                            <span
+                                class="font-display text-xl font-extrabold text-gold"
+                            >
+                                {{ answer.points }}
+                            </span>
+                        </li>
+                    </ol>
+                </li>
+            </ol>
+            <template #actions>
+                <button
+                    type="button"
+                    class="btn-gold"
+                    @click="answersModal = false"
+                >
+                    Close
+                </button>
+            </template>
+        </BaseModal>
 
         <BaseModal v-model="finishModal" title="End the game now?" danger>
             <p class="text-lg text-ink-soft">

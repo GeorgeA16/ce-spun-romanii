@@ -9,6 +9,8 @@ const props = defineProps<{
     shown: boolean;
     /** Revealed at the end: shown, but it scored nothing. */
     missed: boolean;
+    /** The presenter sees the answer greyed out before it is guessed. */
+    peek?: boolean;
 }>();
 
 const tile = ref<HTMLElement>();
@@ -51,6 +53,24 @@ watch(
                 </span>
                 <span
                     class="grid w-15 place-items-center self-stretch bg-night font-display text-2xl font-extrabold text-gold"
+                >
+                    {{ answer.points }}
+                </span>
+            </template>
+            <template v-else-if="answer && peek">
+                <span
+                    class="ml-3 grid size-8 shrink-0 place-items-center rounded-full border-2 border-captain bg-night font-display text-base font-extrabold text-ink"
+                >
+                    {{ number }}
+                </span>
+                <span
+                    class="flex-1 truncate pl-3 text-[15px] font-semibold text-ink-soft uppercase"
+                    :title="answer.text"
+                >
+                    {{ answer.text }}
+                </span>
+                <span
+                    class="grid w-15 place-items-center self-stretch font-display text-xl font-bold text-ink-soft"
                 >
                     {{ answer.points }}
                 </span>

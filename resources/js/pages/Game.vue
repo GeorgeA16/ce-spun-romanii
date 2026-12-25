@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import BaseModal from '@/components/BaseModal.vue';
 import AnimatedNumber from '@/components/game/AnimatedNumber.vue';
@@ -11,11 +11,14 @@ import WinnerScreen from '@/components/game/WinnerScreen.vue';
 import MuteButton from '@/components/MuteButton.vue';
 import GameLayout from '@/layouts/GameLayout.vue';
 import { save, saved, saveFailed } from '@/lib/api';
+import { useDisplayHost } from '@/lib/display';
+import type { DisplayModal, DisplayState } from '@/lib/display';
 import { loadSounds, playSound } from '@/lib/effects';
 import { matchGuess } from '@/lib/matching';
 import { deriveRound, otherTeam, STRIKES_BEFORE_STEAL } from '@/lib/round';
 import type { RoundEvent } from '@/lib/round';
-import { finish } from '@/routes/games';
+import { finish, show as playerScreen } from '@/routes/games';
+import { fastMoney as devFastMoney } from '@/routes/games/dev';
 import { end, question } from '@/routes/games/rounds';
 import { destroy, store } from '@/routes/games/rounds/events';
 
@@ -50,6 +53,11 @@ const guess = ref('');
 const message = ref('');
 const revealing = ref(false);
 const ending = ref(false);
+
+/** The presenter sees every answer greyed out; the players' screen never does. */
+const peek = ref(false);
+
+const devTools = computed(() => usePage().props.devTools);
 
 /** Starts a round, or resumes it after a refresh. */
 function loadRound() {
@@ -173,7 +181,8 @@ const prompt = computed(() => {
         return `${teamName(id)}: one answer to steal, the team decides`;
     }
 
-    return state.value.phase === 'play' ? `${who} is answering` : '';
+    // Who answers in the playing team is up to them: nobody is named.
+    return '';
 });
 
 function panel(id: number) {
@@ -201,12 +210,8 @@ function panel(id: number) {
     return {
         badge,
         active,
-        playerLabel: active
-            ? phase === 'steal'
-                ? 'The team decides'
-                : 'Answering'
-            : null,
-        player: active && phase === 'play' ? playerOf(id) : null,
+        playerLabel: active && phase === 'steal' ? 'The team decides' : null,
+        player: null,
         timeoutLabel: active ? 'Time out: give X' : null,
     };
 }
@@ -236,6 +241,113 @@ const outcome = computed(() => {
 
     return `${winner} take the points!`;
 });
+
+/** The players' screen shows the question once a team plays the board. */
+const QUESTION_PHASES = ['play', 'steal', 'over'];
+
+const displayModal = computed<DisplayModal>(() => {
+    const { playingTeamId, guessingTeamId } = state.value;
+
+    if (stealWarning.value) {
+        return {
+            title: 'Two strikes!',
+            text: `${teamName(otherTeam(teamIds.value, playingTeamId ?? 0))}, start putting your heads together: one more X and you get a chance to steal.`,
+            danger: true,
+        };
+    }
+
+    if (stealModal.value) {
+        return {
+            title: `Ghinion, ${teamName(playingTeamId)}!`,
+            text: `${teamName(guessingTeamId)}, your chance to steal the points. One answer: if it is on the board, every point is yours.`,
+            danger: true,
+        };
+    }
+
+    if (buzzOpen.value) {
+        return {
+            title: 'Face-off!',
+            text: `${props.teams.map((t) => playerOf(t.id)).join(' vs ')}: who hits the buzzer first?`,
+            danger: false,
+        };
+    }
+
+    if (controlOpen.value) {
+        const winner = faceoffWinner.value;
+
+        return {
+            title: `${playerOf(winner)} wins the face-off!`,
+            text: `${teamName(winner)}: play the board, or pass it to ${teamName(otherTeam(teamIds.value, winner))}?`,
+            danger: false,
+        };
+    }
+
+    return null;
+});
+
+/** What the projector shows: the board, never an answer not yet guessed. */
+const displayState = computed<DisplayState>(() => {
+    const round = props.round;
+
+    if (round === null) {
+        return {
+            screen: 'winner',
+            teams: props.teams.map(({ id, name, score }) => ({
+                id,
+                name,
+                score,
+            })),
+            fastMoney: props.fastMoney,
+        };
+    }
+
+    return {
+        screen: 'round',
+        number: round.number,
+        total: props.game.totalRounds,
+        multiplier: round.multiplier,
+        intro: introOpen.value
+            ? props.teams.map((t) => ({ name: playerOf(t.id), team: t.name }))
+            : null,
+        question:
+            questionShown.value && QUESTION_PHASES.includes(state.value.phase)
+                ? round.question
+                : null,
+        tiles: slots.value.map((answer, index) => {
+            if (answer === null) {
+                return null;
+            }
+
+            const shown = onBoard.value.has(index);
+
+            return {
+                text: shown ? answer.text : '',
+                points: shown ? answer.points : 0,
+                shown,
+                missed: state.value.revealedAtEnd.has(answer.id),
+            };
+        }),
+        roundPoints: roundPoints.value,
+        teams: props.teams.map((t) => {
+            const { badge, active, playerLabel, player } = panel(t.id);
+
+            return {
+                id: t.id,
+                name: t.name,
+                score: t.score,
+                strikes: state.value.strikes[t.id],
+                badge,
+                active,
+                playerLabel,
+                player,
+            };
+        }),
+        status: outcome.value || prompt.value,
+        modal: displayModal.value,
+    };
+});
+
+const display = useDisplayHost(props.game.uuid, () => displayState.value);
 
 function routeArgs() {
     return { game: props.game.uuid, round: props.round?.number ?? 0 };
@@ -280,6 +392,7 @@ function strike(teamId: number | null) {
     // Face-off and steal misses show a single X; they do not add up.
     const total = counts && teamId !== null ? state.value.strikes[teamId] : 1;
     strikeOverlay.value?.show(total);
+    display.strike(total);
 
     if (counts && total === STRIKES_BEFORE_STEAL - 1) {
         warnSteal();
@@ -391,6 +504,35 @@ function replaceQuestion() {
     );
 }
 
+/** Testing shortcut: a random team wins every answer of the round. */
+async function skipRound() {
+    if (!props.round) {
+        return;
+    }
+
+    ending.value = true;
+    await saved();
+
+    const winner = props.teams[Math.floor(Math.random() * props.teams.length)];
+    const points = props.round.answers.reduce((sum, a) => sum + a.points, 0);
+
+    router.post(
+        end(routeArgs()).url,
+        {
+            winning_team_id: winner.id,
+            points: points * props.round.multiplier,
+            is_steal: false,
+        },
+        { onFinish: () => (ending.value = false) },
+    );
+}
+
+/** Testing shortcut: ends the rounds left and starts fast money. */
+async function skipToFastMoney() {
+    await saved();
+    router.post(devFastMoney(props.game.uuid).url);
+}
+
 async function endGame() {
     await saved();
     router.post(finish(props.game.uuid).url);
@@ -426,6 +568,7 @@ onMounted(loadSounds);
             :game-uuid="game.uuid"
             :teams="teams"
             :fast-money="fastMoney"
+            controls
         />
 
         <div
@@ -454,6 +597,21 @@ onMounted(loadSounds);
                 </div>
 
                 <div class="flex flex-wrap gap-2.5">
+                    <a
+                        :href="playerScreen(game.uuid).url"
+                        target="ce-spun-romanii-players"
+                        class="btn-quiet"
+                    >
+                        Player screen
+                    </a>
+                    <button
+                        type="button"
+                        class="btn-quiet"
+                        :aria-pressed="peek"
+                        @click="peek = !peek"
+                    >
+                        {{ peek ? 'Hide answers' : 'Show answers' }}
+                    </button>
                     <button
                         v-if="canUndo"
                         type="button"
@@ -483,6 +641,23 @@ onMounted(loadSounds);
                     >
                         Replace question
                     </button>
+                    <template v-if="devTools">
+                        <button
+                            type="button"
+                            class="btn-dev"
+                            :disabled="ending"
+                            @click="skipRound"
+                        >
+                            Skip round
+                        </button>
+                        <button
+                            type="button"
+                            class="btn-dev"
+                            @click="skipToFastMoney"
+                        >
+                            Skip to fast money
+                        </button>
+                    </template>
                     <MuteButton />
                     <button
                         type="button"
@@ -563,6 +738,7 @@ onMounted(loadSounds);
                                 answer !== null &&
                                 state.revealedAtEnd.has(answer.id)
                             "
+                            :peek="peek"
                         />
                     </div>
 

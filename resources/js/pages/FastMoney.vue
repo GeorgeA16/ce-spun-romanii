@@ -20,7 +20,7 @@ import {
 } from '@/lib/fastMoney';
 import type { FastAnswer, FastEntry } from '@/lib/fastMoney';
 import { finish, show as playerScreen } from '@/routes/games';
-import { update } from '@/routes/games/fast-money';
+import { question as swapQuestion, update } from '@/routes/games/fast-money';
 
 type Question = { id: number; text: string; answers: FastAnswer[] };
 
@@ -42,6 +42,14 @@ const finishModal = ref(false);
 /** Every question with its answers and points, for the presenter only. */
 const answersModal = ref(false);
 const finishing = ref(false);
+
+/** The question about to be replaced, while the presenter confirms it. */
+const replaceIndex = ref<number | null>(null);
+const replaceModal = computed({
+    get: () => replaceIndex.value !== null,
+    set: () => (replaceIndex.value = null),
+});
+const replacing = ref(false);
 const guessInput = ref<HTMLInputElement>();
 
 const playerIds = computed(() => props.players.map((p) => p.id));
@@ -172,7 +180,7 @@ function shakeInput() {
 function checkGuess() {
     const current = turn.value;
 
-    if (current === null || guess.value.trim() === '') {
+    if (current === null || replacing.value || guess.value.trim() === '') {
         return;
     }
 
@@ -208,7 +216,7 @@ function checkGuess() {
 function pass() {
     const current = turn.value;
 
-    if (current === null) {
+    if (current === null || replacing.value) {
         return;
     }
 
@@ -222,6 +230,44 @@ function clear(playerIndex: number, questionIndex: number) {
     record(entryOf(playerIndex, questionIndex), null, 0);
     message.value = 'Answer cleared.';
     void focusGuess();
+}
+
+/** Asks first only when answers would be lost. */
+function askReplace(questionIndex: number) {
+    const answered = props.players.some(
+        (_, p) => entryOf(p, questionIndex).answer !== null,
+    );
+
+    if (answered) {
+        replaceIndex.value = questionIndex;
+    } else {
+        void replaceQuestion(questionIndex);
+    }
+}
+
+async function replaceQuestion(questionIndex: number) {
+    const entry = entryOf(0, questionIndex);
+
+    replacing.value = true;
+    await saved();
+
+    router.post(
+        swapQuestion({ game: props.game.uuid, fastMoneyEntry: entry.id }).url,
+        {},
+        {
+            preserveState: true,
+            preserveScroll: true,
+            onSuccess: () => {
+                message.value = `Question ${questionIndex + 1} replaced.`;
+                guess.value = '';
+            },
+            onFinish: () => {
+                replacing.value = false;
+                replaceIndex.value = null;
+                void focusGuess();
+            },
+        },
+    );
 }
 
 // Hiding also clears the last message, which may name an answer.
@@ -242,6 +288,14 @@ async function finishGame() {
         { onFinish: () => (finishing.value = false) },
     );
 }
+
+// "Replace" brings a new question, with its answers cleared. In sync, so the
+// entries never point to a question that is already gone.
+watch(
+    () => props.entries,
+    () => (entries.value = props.entries.map((e) => ({ ...e }))),
+    { flush: 'sync' },
+);
 
 // Every answer is shown once both players are done.
 watch(done, (isDone) => {
@@ -408,7 +462,20 @@ onMounted(() => {
                                     scope="row"
                                     class="w-[38%] rounded-l-2xl border-y-2 border-l-2 border-panel-line bg-panel px-4 py-3 text-left font-display text-lg leading-snug font-bold text-white"
                                 >
-                                    {{ question.text }}
+                                    <div class="flex items-center gap-3">
+                                        <span class="min-w-0 flex-1">{{
+                                            question.text
+                                        }}</span>
+                                        <button
+                                            type="button"
+                                            class="btn-quiet shrink-0 font-sans"
+                                            :aria-label="`Replace question ${q + 1}`"
+                                            :disabled="replacing || finishing"
+                                            @click="askReplace(q)"
+                                        >
+                                            Replace
+                                        </button>
+                                    </div>
                                 </th>
                                 <template
                                     v-for="(player, p) in players"
@@ -459,6 +526,7 @@ onMounted(() => {
                                             <button
                                                 type="button"
                                                 class="grid size-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-night hover:text-white"
+                                                :disabled="replacing"
                                                 :aria-label="`Clear ${player.name}'s answer to question ${q + 1}`"
                                                 @click="clear(p, q)"
                                             >
@@ -600,6 +668,36 @@ onMounted(() => {
                     @click="answersModal = false"
                 >
                     Close
+                </button>
+            </template>
+        </BaseModal>
+
+        <BaseModal
+            v-model="replaceModal"
+            title="Replace the question?"
+            :dismissible="!replacing"
+            danger
+        >
+            <p class="text-lg text-ink-soft">
+                Both players' answers to question {{ (replaceIndex ?? 0) + 1 }}
+                are cleared, and each of them has to answer the new one.
+            </p>
+            <template #actions>
+                <button
+                    type="button"
+                    class="btn-outline"
+                    :disabled="replacing"
+                    @click="replaceModal = false"
+                >
+                    Keep this question
+                </button>
+                <button
+                    type="button"
+                    class="btn-gold"
+                    :disabled="replacing"
+                    @click="replaceQuestion(replaceIndex ?? 0)"
+                >
+                    Replace
                 </button>
             </template>
         </BaseModal>

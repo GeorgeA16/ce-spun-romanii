@@ -101,6 +101,30 @@ it('records and clears answers', function () {
     $this->put($url, ['answer' => 'A1', 'points' => 101])->assertSessionHasErrors('points');
 });
 
+it('replaces one question for both players and clears their answers', function () {
+    finishGame();
+    $this->post(route('games.fast-money.store', $this->game), ['player_ids' => $this->players]);
+    $this->game->fastMoneyEntries()->update(['answer' => 'A1', 'points' => 50]);
+
+    $before = $this->game->fastMoneyEntries()->orderBy('id')->get();
+    $replaced = $before[1]->question_id;
+
+    $this->post(route('games.fast-money.question', ['game' => $this->game, 'fastMoneyEntry' => $before[1]]))
+        ->assertRedirect($this->game->hostUrl());
+
+    $after = $this->game->fastMoneyEntries()->orderBy('id')->get();
+    $new = $after[1]->question_id;
+
+    expect($before->pluck('question_id'))->not->toContain($new)
+        ->and($this->game->rounds()->pluck('question_id'))->not->toContain($new)
+        ->and($after->pluck('question_id')->all())
+        ->toBe($before->pluck('question_id')->map(fn ($id) => $id === $replaced ? $new : $id)->all())
+        ->and($after->where('question_id', $new)->pluck('answer')->all())->toBe([null, null])
+        ->and($after->where('question_id', $new)->sum('points'))->toBe(0)
+        ->and($after->where('question_id', '!=', $new)->pluck('points')->unique()->all())->toBe([50])
+        ->and(Question::find($new)->last_used_game)->toBe($this->game->id);
+});
+
 it('keeps answers of other games out', function () {
     finishGame();
     $this->post(route('games.fast-money.store', $this->game), ['player_ids' => $this->players]);

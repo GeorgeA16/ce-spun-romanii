@@ -91,7 +91,7 @@ Modal de 10 secunde (cu buton Skip): numărul rundei, jucătorul din echipa 1 vs
 
 ### 4. Runda
 
-- Mai întâi se vede doar un buton mare **Reveal question**, care apoi este înlocuit de întrebare. Pe proiector întrebarea apare abia după duel, când o echipă a ales Play sau Pass; până atunci se vede „Face-off!" și cine iese în față. În timpul jocului există **Replace question** (în caz că întrebarea a mai fost recent).
+- Mai întâi se vede doar un buton mare **Reveal question**, care apoi este înlocuit de întrebare. Pe proiector întrebarea apare abia după duel, când o echipă a ales Play sau Pass; până atunci se vede „Face-off!" și cine iese în față. **Replace question** e disponibil pe tot parcursul rundei: cere confirmare, apoi runda (nu jocul) pornește de la început cu altă întrebare; răspunsurile, punctele și X-urile rundei se șterg, scorurile echipelor rămân.
 - Pagina: întrebarea sus într-un box, sub ea punctajul rundei, la mijloc tabelul de răspunsuri (2 coloane, 5 rânduri, 10 locuri, rândurile nefolosite rămân goale), dedesubt un input pentru răspunsul ghicit. În stânga echipa 1 (nume, scor total, X-uri acumulate), în dreapta echipa 2.
 - **Duelul (face-off)**, după Reveal question: un modal care se închide doar alegând cine a apăsat primul pe buzzer. Acela răspunde primul; dacă nimerește locul 1, câștigă direct. Altfel răspunde și adversarul, iar câștigă răspunsul mai sus în clasament. Dacă greșesc amândoi, răspund următorii doi jucători, fără un nou buzz: începe tot echipa care a apăsat prima pe buzzer. Câștigătorul alege **Play** sau **Pass**. Greșelile din duel arată X-ul, dar nu se numără la cele 3; punctele răspunsurilor găsite în duel intră în punctajul rundei. Logica stă în `resources/js/lib/round.ts`.
 - **Cine răspunde:** duelul din runda N începe cu jucătorul N din fiecare echipă (runda 1: căpitanii); la o dublă ratare vin următorii, niciodată înapoi la căpitan; la capătul listei se reia de la început. După duel, echipa care joacă își alege singură ordinea: nu se mai afișează cine răspunde (nici pe tabel, nici pe proiector). La furt decide echipa.
@@ -119,6 +119,7 @@ Tabel: întrebare | răspuns jucător 1 | punctaj | răspuns jucător 2 | puncta
 - **Reveal questions** arată toate întrebările desemnate.
 - **All answers** (doar la prezentator) deschide un modal cu cele 5 întrebări, toate răspunsurile lor și punctajele.
 - **Start timer**: 20 de secunde pentru primul jucător, 25 pentru al doilea (ultimele 5 secunde fac tic, la final buzzer).
+- **Replace** lângă fiecare întrebare o schimbă pentru ambii jucători și le șterge răspunsurile la ea (cere confirmare doar dacă există răspunsuri).
 - Se răspunde pe rând, întrebările în ordine; **Pass** sare peste o întrebare; × șterge un răspuns ca să fie reintrodus.
 - Buton care **ascunde răspunsurile primului jucător** (și punctele lui: în locul totalului se vede doar punctajul celui de-al doilea), ca al doilea să nu le vadă.
 - Dacă al doilea repetă un răspuns al primului (același răspuns de pe tabel sau aceleași cuvinte), sunet de răspuns repetat + animație, răspunsul nu se înregistrează.
@@ -127,9 +128,9 @@ Tabel: întrebare | răspuns jucător 1 | punctaj | răspuns jucător 2 | puncta
 
 ### 8. Fără repetarea întrebărilor
 
-Fiecare joc are **minimum 2 întrebări picante** în cele 5 runde (`Game::SPICY_QUESTIONS`), puse în ordine aleatorie; „Replace question" ia o întrebare cu același ton. Runda rapidă alege întrebările fără să țină cont de ton.
+Fiecare joc are în cele 5 runde **minimum 2 întrebări din emisiune** (`Game::SHOW_QUESTIONS`), **minimum 2 picante** (`Game::SPICY_QUESTIONS`) și una aleatorie din toate cele rămase, puse în ordine aleatorie; „Replace question" ia o întrebare cu același ton. Runda rapidă folosește **doar întrebări normale**, fără cele picante și fără cele din emisiune.
 
-O întrebare apărută într-un joc nu mai apare câteva jocuri. Implementare: `questions.last_used_game` (număr sau id); la pornirea jocului se aleg întrebările cu `last_used_game` cel mai vechi (sau NULL), amestecate. Când toate au fost folosite, ciclul se resetează. „Replace question" ia pur și simplu următoarea întrebare disponibilă.
+O întrebare apărută într-un joc nu mai apare câteva jocuri. Implementare: `questions.last_used_game` (număr sau id); la pornirea jocului se aleg întrebările cu `last_used_game` cel mai vechi (sau NULL), amestecate. Când toate au fost folosite, ciclul se resetează. „Replace question" ia pur și simplu următoarea întrebare disponibilă. `php artisan questions:reset` golește `last_used_game`, deci toate întrebările redevin disponibile (nu în timpul unui joc). O întrebare înlocuită rămâne marcată ca folosită, la fel ca una jucată, și în runde, și la runda rapidă.
 
 ## Propuneri discutate, încă neconfirmate de dezvoltator
 
@@ -144,7 +145,7 @@ Nu le implementa fără să întrebi:
 
 | Tabel                | Câmpuri principale                                                                                   |
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
-| `questions`          | id, text, sursa, ton (`normal`/`picant`), activ, last_used_game                                      |
+| `questions`          | id, text, sursa, ton (`normal`/`picant`/`emisiune`), activ, last_used_game                           |
 | `answers`            | id, question_id, text, puncte, ordine, `synonyms` (JSON)                                             |
 | `games`              | uuid, host_key, status (`setup`/`playing`/`fast_money`/`finished`), runda curentă                    |
 | `teams`              | game_id, nume, scor, is_playing                                                                      |
@@ -165,7 +166,7 @@ php artisan questions:import
 
 Comanda face `updateOrCreate` după `id`, deci poate rula de oricâte ori fără duplicate. La import validează: suma punctelor ≤ 100, 3–8 răspunsuri pe întrebare, fără sinonime care apar la două răspunsuri din aceeași întrebare, și afișează exact ce e greșit.
 
-Format (546 de întrebări, în jur de 6.700 de sinonime):
+Format (646 de întrebări, în jur de 7.600 de sinonime):
 
 ```json
 {
@@ -180,7 +181,7 @@ Format (546 de întrebări, în jur de 6.700 de sinonime):
 ```
 
 - `sursa`: `estimare` (punctaje estimate), `protoqa` (traducere din ProtoQA, punctaje americane), `protoqa-adaptat` (traducere cu răspunsuri adaptate României). Pentru ProtoQA trebuie păstrată atribuirea autorilor (Boratko et al., 2020, licență CC BY 4.0): pune-o într-un subsol sau în README.
-- `ton`: câmpul apare doar la întrebările cu umor picant (`"picant"`). Lipsa lui înseamnă normal.
+- `ton`: `"picant"` (umor picant) sau `"emisiune"` (întrebări luate din emisiune, id 547–646, chiar dacă sunt și picante). Lipsa lui înseamnă normal.
 - **Punctajele nu sunt date reale** (cele românești sunt estimări). Ideal ar fi ca, în timp, să fie înlocuite cu rezultate de sondaj; poate un mod „sondaj" în joc.
 
 ## Scurtături de test

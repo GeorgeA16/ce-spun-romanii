@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\GameStatus;
+use App\Enums\QuestionTone;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -28,6 +30,9 @@ class Game extends Model
 
     /** Every game has at least this many spicy questions among its rounds. */
     public const int SPICY_QUESTIONS = 2;
+
+    /** And at least this many questions from the TV show. */
+    public const int SHOW_QUESTIONS = 2;
 
     public const int FAST_MONEY_QUESTIONS = 5;
 
@@ -67,17 +72,14 @@ class Game extends Model
     }
 
     /**
-     * Starts fast money for two players with five questions not used in the game.
-     * Returns false when the bank has no five questions left.
+     * Starts fast money for two players with five normal questions not used in the game: the spicy ones
+     * and the ones from the show are kept for the rounds. Returns false when there are no five left.
      *
      * @param  array<int, int>  $players
      */
     public function startFastMoney(array $players): bool
     {
-        $questions = Question::available()
-            ->whereNotIn('id', $this->rounds()->select('question_id'))
-            ->limit(self::FAST_MONEY_QUESTIONS)
-            ->pluck('id');
+        $questions = $this->unusedFastMoneyQuestions()->limit(self::FAST_MONEY_QUESTIONS)->pluck('id');
 
         if ($questions->count() < self::FAST_MONEY_QUESTIONS) {
             return false;
@@ -98,6 +100,31 @@ class Game extends Model
         });
 
         return true;
+    }
+
+    /** Swaps a fast money question for both players, clearing their answers to it. */
+    public function replaceFastMoneyQuestion(int $questionId): void
+    {
+        $question = $this->unusedFastMoneyQuestions()->first();
+
+        if ($question === null) {
+            return;
+        }
+
+        DB::transaction(function () use ($questionId, $question) {
+            $this->fastMoneyEntries()->where('question_id', $questionId)
+                ->update(['question_id' => $question->id, 'answer' => null, 'points' => 0]);
+            $question->update(['last_used_game' => $this->id]);
+        });
+    }
+
+    /** @return Builder<Question> */
+    private function unusedFastMoneyQuestions(): Builder
+    {
+        return Question::available()
+            ->where('tone', QuestionTone::Normal)
+            ->whereNotIn('id', $this->rounds()->select('question_id'))
+            ->whereNotIn('id', $this->fastMoneyEntries()->select('question_id'));
     }
 
     /** @return list<string> */

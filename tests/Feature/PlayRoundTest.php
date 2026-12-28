@@ -118,10 +118,27 @@ it('replaces the question with one not used in this game', function () {
         ->and($question->last_used_game)->toBe($this->game->id);
 });
 
-it('keeps the question once the round has started', function () {
-    $this->post(roundUrl('events.store'), ['type' => 'buzz', 'team_id' => $this->red->id]);
+it('starts the round again when the question is replaced halfway', function () {
+    $this->red->update(['score' => 40]);
+    $before = currentGameRound()->question_id;
 
-    $this->post(roundUrl('question'))->assertConflict();
+    $this->post(roundUrl('events.store'), ['type' => 'buzz', 'team_id' => $this->red->id]);
+    $this->post(roundUrl('events.store'), ['type' => 'control', 'team_id' => $this->red->id]);
+    $this->post(roundUrl('events.store'), ['type' => 'strike', 'team_id' => $this->red->id]);
+
+    $this->post(roundUrl('question'))->assertRedirect($this->game->hostUrl());
+
+    $round = currentGameRound();
+
+    expect($round->question_id)->not->toBe($before)
+        ->and($round->events()->count())->toBe(0)
+        ->and($round->playing_team_id)->toBeNull()
+        ->and($this->red->fresh())->is_playing->toBeFalsy()->score->toBe(40)
+        ->and($this->game->fresh()->current_round)->toBe(1);
+});
+
+it('only replaces the question of the current round', function () {
+    $this->post(roundUrl('question', 2))->assertConflict();
 });
 
 it('ends the game early', function () {

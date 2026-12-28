@@ -37,6 +37,16 @@ class FastMoneyController extends Controller
         return redirect($game->hostUrl());
     }
 
+    /** Swaps the question of this entry, for both players. */
+    public function replaceQuestion(Game $game, FastMoneyEntry $fastMoneyEntry): RedirectResponse
+    {
+        abort_unless($game->status === GameStatus::FastMoney, 409);
+
+        $game->replaceFastMoneyQuestion($fastMoneyEntry->question_id);
+
+        return redirect($game->hostUrl());
+    }
+
     /** Records an answer worked out in the browser; a null answer clears it. */
     public function update(Request $request, Game $game, FastMoneyEntry $fastMoneyEntry): Response
     {

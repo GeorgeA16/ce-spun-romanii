@@ -76,6 +76,8 @@ loadRound();
 const stealModal = ref(false);
 const stealWarning = ref(false);
 const endGameModal = ref(false);
+const replaceModal = ref(false);
+const replacing = ref(false);
 
 const guessInput = ref<HTMLInputElement>();
 const strikeOverlay = ref<InstanceType<typeof StrikeOverlay>>();
@@ -496,11 +498,22 @@ async function endRound() {
     );
 }
 
-function replaceQuestion() {
+/** The round starts again with another question; the scores stay. */
+async function replaceQuestion() {
+    replacing.value = true;
+    await saved();
+
     router.post(
         question(routeArgs()).url,
         {},
-        { preserveState: true, preserveScroll: true },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            onFinish: () => {
+                replacing.value = false;
+                replaceModal.value = false;
+            },
+        },
     );
 }
 
@@ -538,16 +551,12 @@ async function endGame() {
     router.post(finish(props.game.uuid).url);
 }
 
-watch(() => props.round?.number, loadRound);
-
-// A new question from "Replace question" starts the board again.
-watch(
-    () => props.round?.question,
-    () => {
-        events.value = [...(props.round?.events ?? [])];
-        message.value = '';
-    },
-);
+// A new question from "Replace question" starts the round again.
+watch([() => props.round?.number, () => props.round?.question], () => {
+    clearTimeout(warningTimer);
+    stealWarning.value = false;
+    loadRound();
+});
 
 watch(
     () => state.value.phase,
@@ -634,10 +643,10 @@ onMounted(loadSounds);
                         Undo
                     </button>
                     <button
-                        v-if="events.length === 0"
                         type="button"
                         class="btn-quiet"
-                        @click="replaceQuestion"
+                        :disabled="revealing || ending"
+                        @click="replaceModal = true"
                     >
                         Replace question
                     </button>
@@ -848,10 +857,9 @@ onMounted(loadSounds);
                     Undo
                 </button>
                 <button
-                    v-if="events.length === 0"
                     type="button"
                     class="btn-quiet"
-                    @click="replaceQuestion"
+                    @click="replaceModal = true"
                 >
                     Replace question
                 </button>
@@ -872,6 +880,13 @@ onMounted(loadSounds);
             <template #actions>
                 <button type="button" class="btn-quiet" @click="undo">
                     Undo
+                </button>
+                <button
+                    type="button"
+                    class="btn-quiet"
+                    @click="replaceModal = true"
+                >
+                    Replace question
                 </button>
                 <button
                     type="button"
@@ -921,6 +936,37 @@ onMounted(loadSounds);
                 >, start putting your heads together: one more X and you get a
                 chance to steal.
             </p>
+        </BaseModal>
+
+        <BaseModal
+            v-model="replaceModal"
+            title="Replace the question?"
+            :dismissible="!replacing"
+            danger
+        >
+            <p class="text-lg text-ink-soft">
+                Round {{ round?.number }} starts again from the face-off, with a
+                new question. The answers, points and X's of this round are
+                lost; the team scores stay.
+            </p>
+            <template #actions>
+                <button
+                    type="button"
+                    class="btn-outline"
+                    :disabled="replacing"
+                    @click="replaceModal = false"
+                >
+                    Keep this question
+                </button>
+                <button
+                    type="button"
+                    class="btn-gold"
+                    :disabled="replacing"
+                    @click="replaceQuestion"
+                >
+                    Replace
+                </button>
+            </template>
         </BaseModal>
 
         <BaseModal v-model="endGameModal" title="End the game now?" danger>

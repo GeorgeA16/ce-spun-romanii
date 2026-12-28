@@ -13,21 +13,22 @@ use Illuminate\Validation\Rule;
 
 class RoundController extends Controller
 {
-    /** Swaps a question the players have seen recently, before anyone answered. */
+    /** Swaps the question at any point of the round, which then starts from the beginning. */
     public function replaceQuestion(Game $game, Round $round): RedirectResponse
     {
         abort_unless($game->isCurrent($round), 409);
-        abort_if($round->events()->exists(), 409);
 
         $used = $game->rounds()->pluck('question_id');
 
-        // The same tone, so the game keeps its spicy questions.
+        // The same tone, so the game keeps its spicy questions and the ones from the show.
         $question = Question::available()->whereNotIn('id', $used)->where('tone', $round->question->tone)->first()
             ?? Question::available()->whereNotIn('id', $used)->first();
 
         if ($question !== null) {
             DB::transaction(function () use ($game, $round, $question) {
-                $round->update(['question_id' => $question->id]);
+                $round->events()->delete();
+                $round->update(['question_id' => $question->id, 'playing_team_id' => null]);
+                $game->teams()->update(['is_playing' => false]);
                 $question->update(['last_used_game' => $game->id]);
             });
         }

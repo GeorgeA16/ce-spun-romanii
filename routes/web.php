@@ -23,6 +23,7 @@ Route::prefix('/game/{game}')->name('games.')->scopeBindings()->middleware('host
 
     Route::post('/fast-money', [FastMoneyController::class, 'store'])->name('fast-money.store');
     Route::put('/fast-money/{fastMoneyEntry}', [FastMoneyController::class, 'update'])->name('fast-money.update');
+    Route::post('/fast-money/{fastMoneyEntry}/question', [FastMoneyController::class, 'replaceQuestion'])->name('fast-money.question');
 
     Route::prefix('/rounds/{round:number}')->name('rounds.')->group(function () {
         Route::post('/question', [RoundController::class, 'replaceQuestion'])->name('question');

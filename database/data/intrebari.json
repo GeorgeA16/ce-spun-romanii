@@ -22328,5 +22328,4305 @@
             }
         ],
         "ton": "picant"
+    },
+    {
+        "id": 547,
+        "intrebare": "Ce nu poate face o mireasă cu o rochie foarte mare?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Să meargă la toaletă",
+                "puncte": 30,
+                "sinonime": [
+                    "toaletă",
+                    "pipi",
+                    "să facă pipi",
+                    "nu poate merge la toaletă"
+                ]
+            },
+            {
+                "text": "Să danseze",
+                "puncte": 22,
+                "sinonime": [
+                    "dans",
+                    "dansul mirilor",
+                    "să joace hora",
+                    "nu poate dansa",
+                    "dansa"
+                ]
+            },
+            {
+                "text": "Să intre în mașină",
+                "puncte": 18,
+                "sinonime": [
+                    "mașină",
+                    "să urce în mașină",
+                    "să conducă",
+                    "nu încape în mașină"
+                ]
+            },
+            {
+                "text": "Să alerge",
+                "puncte": 12,
+                "sinonime": ["să fugă", "să se grăbească", "nu poate alerga"]
+            },
+            {
+                "text": "Să urce scările",
+                "puncte": 10,
+                "sinonime": [
+                    "scări",
+                    "să coboare scările",
+                    "trepte",
+                    "nu poate urca scările"
+                ]
+            },
+            {
+                "text": "Să stea jos",
+                "puncte": 6,
+                "sinonime": [
+                    "să stea la masă",
+                    "să se așeze",
+                    "scaun",
+                    "nu poate sta jos"
+                ]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 548,
+        "intrebare": "E Anul Nou, dar nu mai e vâsc. Sub ce vă sărutați?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Brad",
+                "puncte": 34,
+                "sinonime": [
+                    "bradul de Crăciun",
+                    "creangă de brad",
+                    "pom",
+                    "pomul de iarnă"
+                ]
+            },
+            {
+                "text": "Cerul liber",
+                "puncte": 18,
+                "sinonime": ["cer", "stele", "lună"]
+            },
+            {
+                "text": "Tocul ușii",
+                "puncte": 16,
+                "sinonime": ["ușă", "pragul ușii", "arcadă"]
+            },
+            {
+                "text": "Balcon",
+                "puncte": 10,
+                "sinonime": ["balconul vecinului"]
+            },
+            {
+                "text": "Flori",
+                "puncte": 8,
+                "sinonime": ["trandafir", "buchet", "coroană de flori"]
+            },
+            {
+                "text": "Globuri",
+                "puncte": 8,
+                "sinonime": ["beteală", "luminițe", "instalație"]
+            },
+            {
+                "text": "Busuioc",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 549,
+        "intrebare": "În afară de pânza de păianjen, ce altă pânză mai există?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pânză de tablou",
+                "puncte": 28,
+                "sinonime": [
+                    "pictură",
+                    "tablou",
+                    "pânză de pictat",
+                    "pânză de desenat"
+                ]
+            },
+            {
+                "text": "Pânza freatică",
+                "puncte": 22,
+                "sinonime": ["freatică", "apă", "apa din pământ"]
+            },
+            {
+                "text": "Pânză de fierăstrău",
+                "puncte": 20,
+                "sinonime": ["fierăstrău", "flex", "bomfaier", "circular"]
+            },
+            {
+                "text": "Pânza corabiei",
+                "puncte": 12,
+                "sinonime": ["corabie", "barcă cu pânze", "velă"]
+            },
+            {
+                "text": "Pânză de in",
+                "puncte": 10,
+                "sinonime": [
+                    "țesătură",
+                    "bumbac",
+                    "etamină",
+                    "mătase",
+                    "cearșaf"
+                ]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 550,
+        "intrebare": "O capră crapă piatra în patru. Ce crapă copilul și ascunde de părinți?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Vaza",
+                "puncte": 28,
+                "sinonime": ["ghiveciul"]
+            },
+            {
+                "text": "Telefonul",
+                "puncte": 22,
+                "sinonime": ["ecranul telefonului", "ecran", "display"]
+            },
+            {
+                "text": "Bibeloul",
+                "puncte": 18,
+                "sinonime": ["bibelouri"]
+            },
+            {
+                "text": "Farfuria",
+                "puncte": 14,
+                "sinonime": ["cana", "paharul", "vase", "vasele"]
+            },
+            {
+                "text": "Tableta",
+                "puncte": 10,
+                "sinonime": ["laptopul"]
+            },
+            {
+                "text": "Geamul",
+                "puncte": 6,
+                "sinonime": ["fereastra"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 551,
+        "intrebare": "Ce prenume românesc începe cu litera Z?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Zoe",
+                "puncte": 30,
+                "sinonime": ["Zoia", "Zoie"]
+            },
+            {
+                "text": "Zamfir",
+                "puncte": 22,
+                "sinonime": ["Zamfira"]
+            },
+            {
+                "text": "Zaharia",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Zina",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Zenaida",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Zaraza",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Zenovia",
+                "puncte": 5,
+                "sinonime": ["Zenovie"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 552,
+        "intrebare": "Cine fură azi un ou, mâine va fura un bou. Cine fură azi un ac, mâine va fura un…?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Sac",
+                "puncte": 36,
+                "sinonime": ["sac de bani", "saci"]
+            },
+            {
+                "text": "Rac",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "Copac",
+                "puncte": 14,
+                "sinonime": ["pom"]
+            },
+            {
+                "text": "Mac",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Lac",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Caiac",
+                "puncte": 8,
+                "sinonime": ["barcă"]
+            },
+            {
+                "text": "Colac",
+                "puncte": 4,
+                "sinonime": ["covrig"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 553,
+        "intrebare": "Nu că ești gras, dar pe ce te-ai așezat și s-a rupt sub tine?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Scaun",
+                "puncte": 38,
+                "sinonime": ["scaunul", "taburet"]
+            },
+            {
+                "text": "Leagăn",
+                "puncte": 17,
+                "sinonime": ["balansoar"]
+            },
+            {
+                "text": "Bancă",
+                "puncte": 13,
+                "sinonime": ["banca din parc"]
+            },
+            {
+                "text": "Masă",
+                "puncte": 11,
+                "sinonime": []
+            },
+            {
+                "text": "Scară",
+                "puncte": 8,
+                "sinonime": ["scări"]
+            },
+            {
+                "text": "Fotoliu",
+                "puncte": 6,
+                "sinonime": ["canapea"]
+            },
+            {
+                "text": "Șezlong",
+                "puncte": 4,
+                "sinonime": ["hamac"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 554,
+        "intrebare": "În ce te-ai urcat și îți trece toată viața prin fața ochilor?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Avion",
+                "puncte": 36,
+                "sinonime": ["avionul", "elicopter"]
+            },
+            {
+                "text": "Carusel",
+                "puncte": 19,
+                "sinonime": ["lanțuri", "roata mare"]
+            },
+            {
+                "text": "Roller coaster",
+                "puncte": 18,
+                "sinonime": [
+                    "montagne russe",
+                    "rollercoaster",
+                    "montaigne russe"
+                ]
+            },
+            {
+                "text": "Tren",
+                "puncte": 10,
+                "sinonime": ["trenul"]
+            },
+            {
+                "text": "Telecabină",
+                "puncte": 8,
+                "sinonime": ["telescaun", "telegondolă"]
+            },
+            {
+                "text": "Căruță",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "Copac",
+                "puncte": 3,
+                "sinonime": ["pom"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 555,
+        "intrebare": "După ce se uită câinele tău pe fereastră?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pisici",
+                "puncte": 36,
+                "sinonime": ["mâțe", "pisica vecinului", "mâțele"]
+            },
+            {
+                "text": "Păsări",
+                "puncte": 22,
+                "sinonime": ["porumbei", "vrăbii", "ciori"]
+            },
+            {
+                "text": "Alți câini",
+                "puncte": 18,
+                "sinonime": ["câini", "căței", "cățele", "cățeii"]
+            },
+            {
+                "text": "Oameni",
+                "puncte": 12,
+                "sinonime": ["trecători", "vecini", "poștaș", "stăpân"]
+            },
+            {
+                "text": "Mașini",
+                "puncte": 7,
+                "sinonime": ["mașina"]
+            },
+            {
+                "text": "Veverițe",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 556,
+        "intrebare": "Cine merge pâș-pâș?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pisica",
+                "puncte": 36,
+                "sinonime": ["motanul"]
+            },
+            {
+                "text": "Hoțul",
+                "puncte": 22,
+                "sinonime": ["spărgătorul", "tâlharul"]
+            },
+            {
+                "text": "Țestoasa",
+                "puncte": 12,
+                "sinonime": ["broasca țestoasă"]
+            },
+            {
+                "text": "Bunica",
+                "puncte": 9,
+                "sinonime": ["bunicul", "bătrânii"]
+            },
+            {
+                "text": "Câinele",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Melcul",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Vulpea",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "Bebelușul",
+                "puncte": 2,
+                "sinonime": ["copilul mic", "bebe", "bebele"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 557,
+        "intrebare": "Ce animal, real sau imaginar, ar da bine pe un steag?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Leu",
+                "puncte": 26,
+                "sinonime": ["leul"]
+            },
+            {
+                "text": "Dragon",
+                "puncte": 20,
+                "sinonime": ["balaur", "zmeu"]
+            },
+            {
+                "text": "Inorog",
+                "puncte": 14,
+                "sinonime": ["unicorn"]
+            },
+            {
+                "text": "Vultur",
+                "puncte": 14,
+                "sinonime": ["acvilă", "șoim"]
+            },
+            {
+                "text": "Lup",
+                "puncte": 10,
+                "sinonime": ["lupul"]
+            },
+            {
+                "text": "Tigru",
+                "puncte": 6,
+                "sinonime": ["tigrul"]
+            },
+            {
+                "text": "Urs",
+                "puncte": 5,
+                "sinonime": ["ursul"]
+            },
+            {
+                "text": "Pasărea Phoenix",
+                "puncte": 3,
+                "sinonime": ["phoenix", "fenix"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 558,
+        "intrebare": "Ce animal n-ar mai speria pe nimeni dacă l-ai vopsi în roz?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Leul",
+                "puncte": 32,
+                "sinonime": ["leu"]
+            },
+            {
+                "text": "Tigrul",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Ursul",
+                "puncte": 17,
+                "sinonime": []
+            },
+            {
+                "text": "Pisica",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Lupul",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Câinele",
+                "puncte": 6,
+                "sinonime": ["pitbull"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 559,
+        "intrebare": "La ce îți place să te uiți cum se umflă în cuptor?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cozonac",
+                "puncte": 38,
+                "sinonime": ["cozonaci"]
+            },
+            {
+                "text": "Pâine",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Brioșe",
+                "puncte": 12,
+                "sinonime": ["muffins"]
+            },
+            {
+                "text": "Plăcintă",
+                "puncte": 9,
+                "sinonime": ["plăcinte", "pateuri"]
+            },
+            {
+                "text": "Chec",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Pandișpan",
+                "puncte": 5,
+                "sinonime": ["blat de tort", "tort"]
+            },
+            {
+                "text": "Sufleu",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 560,
+        "intrebare": "Unde s-ar uita toți urât la tine dacă ți-ai desface o bere?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La biserică",
+                "puncte": 40,
+                "sinonime": ["slujbă", "mănăstire"]
+            },
+            {
+                "text": "La spital",
+                "puncte": 16,
+                "sinonime": ["cabinet", "la doctor", "în sala de așteptare"]
+            },
+            {
+                "text": "La școală",
+                "puncte": 14,
+                "sinonime": ["grădiniță", "ședință cu părinții"]
+            },
+            {
+                "text": "La serviciu",
+                "puncte": 11,
+                "sinonime": ["birou", "muncă", "la job"]
+            },
+            {
+                "text": "La înmormântare",
+                "puncte": 8,
+                "sinonime": ["cimitir", "priveghi"]
+            },
+            {
+                "text": "La film",
+                "puncte": 5,
+                "sinonime": ["cinema", "teatru"]
+            },
+            {
+                "text": "În parc",
+                "puncte": 4,
+                "sinonime": ["loc de joacă"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 561,
+        "intrebare": "Ce joc al copilăriei ar merita să fie probă olimpică?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Șotronul",
+                "puncte": 24,
+                "sinonime": []
+            },
+            {
+                "text": "Elasticul",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Ascunselea",
+                "puncte": 16,
+                "sinonime": ["v-ați ascunselea", "de-a v-ați ascuns"]
+            },
+            {
+                "text": "Lapte gros",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Rațele și vânătorii",
+                "puncte": 11,
+                "sinonime": ["rațe"]
+            },
+            {
+                "text": "Săritul corzii",
+                "puncte": 8,
+                "sinonime": ["coarda", "sărit coarda"]
+            },
+            {
+                "text": "Baba-oarba",
+                "puncte": 5,
+                "sinonime": ["baba oarba"]
+            },
+            {
+                "text": "Leapșa",
+                "puncte": 4,
+                "sinonime": ["prinselea"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 562,
+        "intrebare": "Ce distruge pisica în casa ta, de parcă ar fi cumpărat ea?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Canapeaua",
+                "puncte": 36,
+                "sinonime": ["colțarul"]
+            },
+            {
+                "text": "Perdeaua",
+                "puncte": 20,
+                "sinonime": ["perdele", "draperia", "perdelele"]
+            },
+            {
+                "text": "Vaza",
+                "puncte": 13,
+                "sinonime": ["ghiveciul", "florile"]
+            },
+            {
+                "text": "Bradul",
+                "puncte": 9,
+                "sinonime": ["pomul de Crăciun", "globurile"]
+            },
+            {
+                "text": "Bibelourile",
+                "puncte": 7,
+                "sinonime": ["vesela", "paharele"]
+            },
+            {
+                "text": "Covorul",
+                "puncte": 7,
+                "sinonime": ["carpeta"]
+            },
+            {
+                "text": "Fotoliul",
+                "puncte": 5,
+                "sinonime": ["scaunul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 563,
+        "intrebare": "Dacă Mihai Viteazul ar fi avut smartphone, cu ce ar fi avut poze în galerie?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu calul",
+                "puncte": 28,
+                "sinonime": ["cai"]
+            },
+            {
+                "text": "Cu soldații",
+                "puncte": 22,
+                "sinonime": ["ostași", "oșteni", "armata"]
+            },
+            {
+                "text": "Cu turcii",
+                "puncte": 14,
+                "sinonime": ["dușmani", "prizonieri", "sultanul"]
+            },
+            {
+                "text": "Cu bătăliile",
+                "puncte": 12,
+                "sinonime": ["războaie", "lupte", "Călugăreni"]
+            },
+            {
+                "text": "Cu familia",
+                "puncte": 10,
+                "sinonime": ["soția", "copiii", "doamna Stanca"]
+            },
+            {
+                "text": "Cu săbiile",
+                "puncte": 7,
+                "sinonime": ["sabia", "arme", "săbii", "armele"]
+            },
+            {
+                "text": "Cu domnițele",
+                "puncte": 5,
+                "sinonime": ["femei", "prințese", "iubite", "femeile"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 564,
+        "intrebare": "Unde ascunzi în curte cheia de rezervă?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Sub preș",
+                "puncte": 30,
+                "sinonime": ["preș", "covoraș", "sub ștergător"]
+            },
+            {
+                "text": "În ghiveci",
+                "puncte": 24,
+                "sinonime": ["ghiveciul cu flori", "flori"]
+            },
+            {
+                "text": "Sub o piatră",
+                "puncte": 18,
+                "sinonime": ["piatră", "cărămidă", "bolovan"]
+            },
+            {
+                "text": "În cușca câinelui",
+                "puncte": 10,
+                "sinonime": ["cușcă", "la câine"]
+            },
+            {
+                "text": "În cutia poștală",
+                "puncte": 8,
+                "sinonime": ["cutia de scrisori"]
+            },
+            {
+                "text": "Pe tocul ușii",
+                "puncte": 6,
+                "sinonime": ["deasupra ușii", "ușă"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 565,
+        "intrebare": "E vară și frumos afară. În ce îți vine să îți bagi picioarele?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "În apă",
+                "puncte": 40,
+                "sinonime": ["lac", "râu", "mare", "piscină", "lighean"]
+            },
+            {
+                "text": "În muncă",
+                "puncte": 26,
+                "sinonime": ["serviciu", "job", "birou"]
+            },
+            {
+                "text": "În nisip",
+                "puncte": 12,
+                "sinonime": ["plajă"]
+            },
+            {
+                "text": "În papuci",
+                "puncte": 10,
+                "sinonime": ["șlapi"]
+            },
+            {
+                "text": "În sandale",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "În caniculă",
+                "puncte": 3,
+                "sinonime": ["căldură"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 566,
+        "intrebare": "Ce se poate toci?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pantofii",
+                "puncte": 30,
+                "sinonime": [
+                    "încălțămintea",
+                    "adidașii",
+                    "talpa",
+                    "tocurile",
+                    "tocuri"
+                ]
+            },
+            {
+                "text": "Cuțitul",
+                "puncte": 26,
+                "sinonime": ["lama", "foarfeca"]
+            },
+            {
+                "text": "Creionul",
+                "puncte": 17,
+                "sinonime": ["vârful creionului"]
+            },
+            {
+                "text": "Pantalonii",
+                "puncte": 12,
+                "sinonime": ["blugii", "hainele"]
+            },
+            {
+                "text": "Cauciucurile",
+                "puncte": 10,
+                "sinonime": ["anvelope", "roți"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 567,
+        "intrebare": "Despre cine sau ce poți spune că e alunecos?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Săpunul",
+                "puncte": 26,
+                "sinonime": ["gelul de duș"]
+            },
+            {
+                "text": "Peștele",
+                "puncte": 22,
+                "sinonime": ["țiparul"]
+            },
+            {
+                "text": "Drumul",
+                "puncte": 18,
+                "sinonime": ["gheața", "poleiul", "noroiul", "podeaua udă"]
+            },
+            {
+                "text": "Omul",
+                "puncte": 12,
+                "sinonime": ["politicianul", "un prieten"]
+            },
+            {
+                "text": "Uleiul",
+                "puncte": 10,
+                "sinonime": ["untul", "crema", "untura"]
+            },
+            {
+                "text": "Șarpele",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Topoganul",
+                "puncte": 4,
+                "sinonime": ["tobogan"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 568,
+        "intrebare": "Lângă ce vrea să stea un gogoșar murat, în farfurie?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Friptură",
+                "puncte": 34,
+                "sinonime": ["carne", "grătar", "ceafă"]
+            },
+            {
+                "text": "Castravete murat",
+                "puncte": 18,
+                "sinonime": ["castraveți"]
+            },
+            {
+                "text": "Conopidă murată",
+                "puncte": 13,
+                "sinonime": ["conopidă"]
+            },
+            {
+                "text": "Cârnați",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Fasole bătută",
+                "puncte": 9,
+                "sinonime": ["fasole", "iahnie"]
+            },
+            {
+                "text": "Piure",
+                "puncte": 7,
+                "sinonime": ["cartofi"]
+            },
+            {
+                "text": "Salată boeuf",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 569,
+        "intrebare": "Spune un cuvânt care începe cu „sub”.",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Submarin",
+                "puncte": 28,
+                "sinonime": []
+            },
+            {
+                "text": "Subteran",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Subiect",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "Substantiv",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Subordonat",
+                "puncte": 8,
+                "sinonime": ["subaltern"]
+            },
+            {
+                "text": "Suburbie",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Subțioară",
+                "puncte": 6,
+                "sinonime": ["subraț"]
+            },
+            {
+                "text": "Subunitar",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 570,
+        "intrebare": "Ce animal sălbatic ți-ar încăpea în buzunar, dar n-ai risca?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Șarpe",
+                "puncte": 26,
+                "sinonime": ["viperă"]
+            },
+            {
+                "text": "Arici",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Scorpion",
+                "puncte": 15,
+                "sinonime": []
+            },
+            {
+                "text": "Veveriță",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Șopârlă",
+                "puncte": 9,
+                "sinonime": ["salamandră"]
+            },
+            {
+                "text": "Șoarece de câmp",
+                "puncte": 8,
+                "sinonime": ["șoarece", "șobolan"]
+            },
+            {
+                "text": "Broască",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 571,
+        "intrebare": "Cu ce îți dai din greșeală în ochi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu degetul",
+                "puncte": 32,
+                "sinonime": ["mâna", "unghia", "pumnul"]
+            },
+            {
+                "text": "Cu rimelul",
+                "puncte": 18,
+                "sinonime": ["mascara", "creionul de ochi", "creion", "machiaj"]
+            },
+            {
+                "text": "Cu șamponul",
+                "puncte": 14,
+                "sinonime": ["săpun", "spumă"]
+            },
+            {
+                "text": "Cu apă",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Cu părul",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Cu sprayul",
+                "puncte": 8,
+                "sinonime": ["parfum", "deodorant", "fixativ"]
+            },
+            {
+                "text": "Cu nisip",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 572,
+        "intrebare": "Ce pasăre ar întoarce toate scaunele la „Vocea României”?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Privighetoarea",
+                "puncte": 38,
+                "sinonime": []
+            },
+            {
+                "text": "Ciocârlia",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Mierla",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Cucul",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Cioara",
+                "puncte": 7,
+                "sinonime": ["corbul"]
+            },
+            {
+                "text": "Papagalul",
+                "puncte": 7,
+                "sinonime": ["perușul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 573,
+        "intrebare": "De ce nu ți-ar fi dor dacă te-ai muta în creierii munților?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "De aglomerație",
+                "puncte": 26,
+                "sinonime": ["oameni", "lume", "trafic", "lumea"]
+            },
+            {
+                "text": "De gălăgie",
+                "puncte": 22,
+                "sinonime": ["zgomot"]
+            },
+            {
+                "text": "De vecini",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "De muncă",
+                "puncte": 13,
+                "sinonime": ["serviciu", "birou", "șef"]
+            },
+            {
+                "text": "De soacră",
+                "puncte": 8,
+                "sinonime": ["rude", "rudele"]
+            },
+            {
+                "text": "De telefon",
+                "puncte": 6,
+                "sinonime": ["internet"]
+            },
+            {
+                "text": "De televizor",
+                "puncte": 4,
+                "sinonime": ["știri"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 574,
+        "intrebare": "În afară de termometru, ce mai are grade?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Alcoolul",
+                "puncte": 28,
+                "sinonime": ["vinul", "țuica", "berea", "pălinca", "băutura"]
+            },
+            {
+                "text": "Militarul",
+                "puncte": 22,
+                "sinonime": [
+                    "armata",
+                    "polițistul",
+                    "ofițerul",
+                    "soldatul",
+                    "colonelul",
+                    "generalul"
+                ]
+            },
+            {
+                "text": "Unghiul",
+                "puncte": 14,
+                "sinonime": ["raportorul", "compasul", "cercul", "triunghiul"]
+            },
+            {
+                "text": "Cuptorul",
+                "puncte": 11,
+                "sinonime": []
+            },
+            {
+                "text": "Vremea",
+                "puncte": 9,
+                "sinonime": ["temperatura", "afară"]
+            },
+            {
+                "text": "Rudele",
+                "puncte": 7,
+                "sinonime": ["verișorii", "gradul de rudenie", "rude"]
+            },
+            {
+                "text": "Aerul condiționat",
+                "puncte": 5,
+                "sinonime": ["centrala", "termostatul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 575,
+        "intrebare": "Ce poate cineva să dea peste cap?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Paharul",
+                "puncte": 34,
+                "sinonime": ["băutura", "un shot", "o bere", "țuica"]
+            },
+            {
+                "text": "Ochii",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Programul",
+                "puncte": 16,
+                "sinonime": ["planurile", "ziua"]
+            },
+            {
+                "text": "Părul",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Viața",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Piciorul",
+                "puncte": 5,
+                "sinonime": ["picioarele"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 576,
+        "intrebare": "Ce culoare de ojă alege o fetiță pentru unghiile tatălui ei?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Roz",
+                "puncte": 40,
+                "sinonime": []
+            },
+            {
+                "text": "Roșu",
+                "puncte": 26,
+                "sinonime": ["roșie"]
+            },
+            {
+                "text": "Albastru",
+                "puncte": 10,
+                "sinonime": ["albastră"]
+            },
+            {
+                "text": "Negru",
+                "puncte": 8,
+                "sinonime": ["neagră"]
+            },
+            {
+                "text": "Alb",
+                "puncte": 5,
+                "sinonime": ["albă"]
+            },
+            {
+                "text": "Verde",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Mov",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 577,
+        "intrebare": "Ce dans te obosește cât o oră la sală?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Sârba",
+                "puncte": 34,
+                "sinonime": []
+            },
+            {
+                "text": "Hora",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Rock and roll",
+                "puncte": 12,
+                "sinonime": ["rock"]
+            },
+            {
+                "text": "Zumba",
+                "puncte": 11,
+                "sinonime": []
+            },
+            {
+                "text": "Tango",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Salsa",
+                "puncte": 6,
+                "sinonime": ["samba"]
+            },
+            {
+                "text": "Dansul pinguinului",
+                "puncte": 4,
+                "sinonime": ["pinguinul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 578,
+        "intrebare": "Ce animal sigur ar ronțăi ceva la un film?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Veverița",
+                "puncte": 32,
+                "sinonime": []
+            },
+            {
+                "text": "Șoarecele",
+                "puncte": 22,
+                "sinonime": ["șoricelul", "șobolanul"]
+            },
+            {
+                "text": "Iepurele",
+                "puncte": 17,
+                "sinonime": []
+            },
+            {
+                "text": "Hamsterul",
+                "puncte": 13,
+                "sinonime": []
+            },
+            {
+                "text": "Câinele",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Castorul",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 579,
+        "intrebare": "Ce schimbă unii ca pe șosete?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Chiloții",
+                "puncte": 28,
+                "sinonime": ["lenjeria intimă", "boxerii"]
+            },
+            {
+                "text": "Partenerul",
+                "puncte": 26,
+                "sinonime": [
+                    "iubita",
+                    "iubitul",
+                    "femeile",
+                    "bărbații",
+                    "nevasta",
+                    "femei",
+                    "iubiții"
+                ]
+            },
+            {
+                "text": "Tricoul",
+                "puncte": 13,
+                "sinonime": ["hainele", "cămașa"]
+            },
+            {
+                "text": "Rujul",
+                "puncte": 8,
+                "sinonime": ["fardul", "machiajul"]
+            },
+            {
+                "text": "Locul de muncă",
+                "puncte": 8,
+                "sinonime": ["job", "serviciul"]
+            },
+            {
+                "text": "Mașina",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Lenjeria de pat",
+                "puncte": 5,
+                "sinonime": ["așternuturile", "cearșaful"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 580,
+        "intrebare": "Ce meserie i s-ar potrivi unui motan impunător?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Director",
+                "puncte": 28,
+                "sinonime": ["șef", "manager", "patron"]
+            },
+            {
+                "text": "Fotomodel",
+                "puncte": 22,
+                "sinonime": ["model", "manechin"]
+            },
+            {
+                "text": "Bodyguard",
+                "puncte": 16,
+                "sinonime": ["paznic", "agent de pază"]
+            },
+            {
+                "text": "Polițist",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Avocat",
+                "puncte": 10,
+                "sinonime": ["judecător"]
+            },
+            {
+                "text": "Actor",
+                "puncte": 6,
+                "sinonime": ["vedetă"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 581,
+        "intrebare": "Cu ce îți vine să arunci când te enervezi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu telefonul",
+                "puncte": 30,
+                "sinonime": ["mobilul"]
+            },
+            {
+                "text": "Cu telecomanda",
+                "puncte": 19,
+                "sinonime": []
+            },
+            {
+                "text": "Cu papucul",
+                "puncte": 16,
+                "sinonime": ["încălțămintea", "pantoful", "șlapul"]
+            },
+            {
+                "text": "Cu farfuria",
+                "puncte": 13,
+                "sinonime": ["vase", "vasele"]
+            },
+            {
+                "text": "Cu paharul",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Cu perna",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Cu mătura",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 582,
+        "intrebare": "Ce animal e certat la salonul de înfrumusețare că vine prea rar?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Leul",
+                "puncte": 26,
+                "sinonime": ["leu"]
+            },
+            {
+                "text": "Câinele",
+                "puncte": 17,
+                "sinonime": []
+            },
+            {
+                "text": "Maimuța",
+                "puncte": 16,
+                "sinonime": ["gorila"]
+            },
+            {
+                "text": "Ursul",
+                "puncte": 13,
+                "sinonime": []
+            },
+            {
+                "text": "Pisica",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Porcul",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Sconcsul",
+                "puncte": 5,
+                "sinonime": ["dihorul"]
+            },
+            {
+                "text": "Leneșul",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 583,
+        "intrebare": "Ion vine de la câmp cu căruța plină. Cu ce?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu fân",
+                "puncte": 34,
+                "sinonime": ["iarbă", "paie", "paiele"]
+            },
+            {
+                "text": "Cu porumb",
+                "puncte": 24,
+                "sinonime": ["cucuruz", "știuleți"]
+            },
+            {
+                "text": "Cu grâu",
+                "puncte": 14,
+                "sinonime": ["saci de grâu"]
+            },
+            {
+                "text": "Cu lemne",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Cu cartofi",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Cu prune",
+                "puncte": 4,
+                "sinonime": ["fructe", "mere"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 584,
+        "intrebare": "Ce au copiii mai mult decât adulții?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Energie",
+                "puncte": 34,
+                "sinonime": ["vitalitate", "chef de joacă"]
+            },
+            {
+                "text": "Timp liber",
+                "puncte": 17,
+                "sinonime": ["timp"]
+            },
+            {
+                "text": "Jucării",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Imaginație",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Vacanțe",
+                "puncte": 8,
+                "sinonime": ["vacanță"]
+            },
+            {
+                "text": "Sinceritate",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Curaj",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 585,
+        "intrebare": "În afară de zăpadă, ce mai are fulgi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pasărea",
+                "puncte": 36,
+                "sinonime": ["găina", "gâsca", "rața", "puiul"]
+            },
+            {
+                "text": "Perna",
+                "puncte": 24,
+                "sinonime": ["plapuma", "pilota"]
+            },
+            {
+                "text": "Porumbul",
+                "puncte": 16,
+                "sinonime": ["cereale", "fulgi de porumb"]
+            },
+            {
+                "text": "Ovăzul",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Cartofii",
+                "puncte": 6,
+                "sinonime": ["piureul"]
+            },
+            {
+                "text": "Ciocolata",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 586,
+        "intrebare": "Ce culoare ar arăta cel mai prost pe pelerina unui supererou?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Roz",
+                "puncte": 34,
+                "sinonime": []
+            },
+            {
+                "text": "Verde",
+                "puncte": 17,
+                "sinonime": []
+            },
+            {
+                "text": "Maro",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "Galben",
+                "puncte": 13,
+                "sinonime": []
+            },
+            {
+                "text": "Negru",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Mov",
+                "puncte": 6,
+                "sinonime": ["violet"]
+            },
+            {
+                "text": "Portocaliu",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 587,
+        "intrebare": "E al treilea colet pe săptămâna asta. Ce-i spui soțului că e în cutie?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Ceva pentru copil",
+                "puncte": 26,
+                "sinonime": ["haine pentru copil", "jucării"]
+            },
+            {
+                "text": "Un cadou",
+                "puncte": 22,
+                "sinonime": ["surpriză"]
+            },
+            {
+                "text": "Ceva pentru casă",
+                "puncte": 16,
+                "sinonime": ["detergent", "lucruri de casă"]
+            },
+            {
+                "text": "Ceva pentru el",
+                "puncte": 12,
+                "sinonime": ["ceva pentru tine", "șosete"]
+            },
+            {
+                "text": "Mâncare",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "E al unei prietene",
+                "puncte": 8,
+                "sinonime": ["coletul vecinei", "prietenă", "vecina"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 588,
+        "intrebare": "De ce îți dau lacrimile, deși nu te doare nimic?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "De la ceapă",
+                "puncte": 28,
+                "sinonime": ["tai ceapă", "hrean"]
+            },
+            {
+                "text": "De bucurie",
+                "puncte": 24,
+                "sinonime": ["fericire", "emoție"]
+            },
+            {
+                "text": "De râs",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "De supărare",
+                "puncte": 12,
+                "sinonime": ["tristețe", "dor"]
+            },
+            {
+                "text": "De la vânt",
+                "puncte": 8,
+                "sinonime": ["frig", "curent"]
+            },
+            {
+                "text": "De la soare",
+                "puncte": 6,
+                "sinonime": ["lumină"]
+            },
+            {
+                "text": "De la răceală",
+                "puncte": 4,
+                "sinonime": ["alergie", "gripă"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 589,
+        "intrebare": "Dacă vrei un băiat bun, nu-l căuta în club. Unde îl cauți?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La biserică",
+                "puncte": 30,
+                "sinonime": []
+            },
+            {
+                "text": "La bibliotecă",
+                "puncte": 22,
+                "sinonime": ["librărie"]
+            },
+            {
+                "text": "La facultate",
+                "puncte": 16,
+                "sinonime": ["universitate"]
+            },
+            {
+                "text": "La serviciu",
+                "puncte": 12,
+                "sinonime": ["muncă", "birou"]
+            },
+            {
+                "text": "La sala de fitness",
+                "puncte": 8,
+                "sinonime": ["sală"]
+            },
+            {
+                "text": "La teatru",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 590,
+        "intrebare": "Te plimbi cu iubita prin pădure. De ce animal ești sigur că o poți apăra?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "De un iepure",
+                "puncte": 28,
+                "sinonime": ["iepuraș"]
+            },
+            {
+                "text": "De o vulpe",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "De un câine",
+                "puncte": 15,
+                "sinonime": []
+            },
+            {
+                "text": "De un lup",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "De un mistreț",
+                "puncte": 9,
+                "sinonime": ["porc mistreț"]
+            },
+            {
+                "text": "De un urs",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "De o șopârlă",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 591,
+        "intrebare": "Cum și-ar da seama un om că se transformă în urs?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Îi crește păr",
+                "puncte": 34,
+                "sinonime": ["blană", "e păros"]
+            },
+            {
+                "text": "Mormăie",
+                "puncte": 18,
+                "sinonime": ["mârâie", "rage"]
+            },
+            {
+                "text": "Mănâncă mult",
+                "puncte": 14,
+                "sinonime": ["îi e foame"]
+            },
+            {
+                "text": "Doarme mult",
+                "puncte": 11,
+                "sinonime": ["hibernează"]
+            },
+            {
+                "text": "Îi e poftă de miere",
+                "puncte": 8,
+                "sinonime": ["miere", "zmeură", "mănâncă pește"]
+            },
+            {
+                "text": "Îi cresc gheare",
+                "puncte": 6,
+                "sinonime": ["gheare", "colți", "labe", "labele"]
+            },
+            {
+                "text": "Se îngrașă",
+                "puncte": 5,
+                "sinonime": ["e gras"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 592,
+        "intrebare": "Unde merg fetele mereu împreună?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La toaletă",
+                "puncte": 44,
+                "sinonime": ["baie"]
+            },
+            {
+                "text": "La club",
+                "puncte": 18,
+                "sinonime": ["discotecă"]
+            },
+            {
+                "text": "La mall",
+                "puncte": 15,
+                "sinonime": ["cumpărături", "shopping"]
+            },
+            {
+                "text": "La cafenea",
+                "puncte": 8,
+                "sinonime": ["cafea"]
+            },
+            {
+                "text": "La spa",
+                "puncte": 5,
+                "sinonime": ["coafor", "salon"]
+            },
+            {
+                "text": "La petrecere",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "La cofetărie",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 593,
+        "intrebare": "Ce animal ai boteza Pufoșel?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Câinele",
+                "puncte": 36,
+                "sinonime": ["cățelul"]
+            },
+            {
+                "text": "Pisica",
+                "puncte": 33,
+                "sinonime": ["pisoiul", "motanul"]
+            },
+            {
+                "text": "Iepurele",
+                "puncte": 15,
+                "sinonime": []
+            },
+            {
+                "text": "Puiul de găină",
+                "puncte": 7,
+                "sinonime": ["pui", "puișor"]
+            },
+            {
+                "text": "Hamsterul",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 594,
+        "intrebare": "Sora ta a jurat că nu spune nimănui secretul. La ce rudă ajunge a doua zi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La mama",
+                "puncte": 36,
+                "sinonime": []
+            },
+            {
+                "text": "La verișoară",
+                "puncte": 20,
+                "sinonime": ["verișorul", "vara"]
+            },
+            {
+                "text": "La bunica",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "La mătușă",
+                "puncte": 12,
+                "sinonime": ["tanti"]
+            },
+            {
+                "text": "La unchi",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "La tata",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "La cumnată",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 595,
+        "intrebare": "Unde te prinde o ședință online când nu te aștepți?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "În mașină",
+                "puncte": 28,
+                "sinonime": [
+                    "trafic",
+                    "la volan",
+                    "când conduc",
+                    "în timp ce conduc"
+                ]
+            },
+            {
+                "text": "În baie",
+                "puncte": 22,
+                "sinonime": ["toaletă"]
+            },
+            {
+                "text": "La cumpărături",
+                "puncte": 14,
+                "sinonime": ["mall", "magazin", "supermarket"]
+            },
+            {
+                "text": "În pat",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "În parc",
+                "puncte": 8,
+                "sinonime": ["plimbare"]
+            },
+            {
+                "text": "La plajă",
+                "puncte": 7,
+                "sinonime": ["mare", "vacanță"]
+            },
+            {
+                "text": "La terasă",
+                "puncte": 6,
+                "sinonime": ["restaurant", "cafenea"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 596,
+        "intrebare": "Cine îți spune să mergi înainte și îl asculți?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "GPS-ul",
+                "puncte": 26,
+                "sinonime": ["Waze", "Google Maps", "navigația"]
+            },
+            {
+                "text": "Polițistul",
+                "puncte": 18,
+                "sinonime": ["poliția", "agentul"]
+            },
+            {
+                "text": "Părinții",
+                "puncte": 18,
+                "sinonime": ["mama", "tata"]
+            },
+            {
+                "text": "Soția",
+                "puncte": 12,
+                "sinonime": ["soțul", "nevasta"]
+            },
+            {
+                "text": "Șeful",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Instructorul auto",
+                "puncte": 8,
+                "sinonime": ["instructor"]
+            },
+            {
+                "text": "Ghidul",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 597,
+        "intrebare": "Ce faci cu o piatră de câteva kilograme?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "O pui la varză murată",
+                "puncte": 26,
+                "sinonime": [
+                    "varză",
+                    "murături",
+                    "butoi",
+                    "o pun la varză",
+                    "o pun peste varză"
+                ]
+            },
+            {
+                "text": "O arunci",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "O ridici",
+                "puncte": 14,
+                "sinonime": ["antrenament", "greutăți", "sport"]
+            },
+            {
+                "text": "Construiești ceva",
+                "puncte": 14,
+                "sinonime": ["casă", "gard", "zid"]
+            },
+            {
+                "text": "O spargi",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Decorezi grădina",
+                "puncte": 7,
+                "sinonime": ["grădină", "o pictezi", "o sculptezi"]
+            },
+            {
+                "text": "Te așezi pe ea",
+                "puncte": 4,
+                "sinonime": ["stai pe ea"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 598,
+        "intrebare": "Ce face pisica, dar ar fi ciudat să faci și tu?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Se linge",
+                "puncte": 36,
+                "sinonime": ["se spală cu limba"]
+            },
+            {
+                "text": "Toarce",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Zgârie canapeaua",
+                "puncte": 12,
+                "sinonime": ["zgârie", "își ascute ghearele"]
+            },
+            {
+                "text": "Prinde șoareci",
+                "puncte": 10,
+                "sinonime": ["mănâncă șoareci", "vânează"]
+            },
+            {
+                "text": "Se cațără",
+                "puncte": 9,
+                "sinonime": ["urcă în copac", "urcă pe perdea"]
+            },
+            {
+                "text": "Face la litieră",
+                "puncte": 7,
+                "sinonime": ["litieră"]
+            },
+            {
+                "text": "Se freacă de picioare",
+                "puncte": 5,
+                "sinonime": ["se gudură"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 599,
+        "intrebare": "Cu ce aprinde bunicul focul sub tuci, în afară de ziare?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu lemne",
+                "puncte": 32,
+                "sinonime": ["surcele", "așchii", "crengi", "vreascuri"]
+            },
+            {
+                "text": "Cu paie",
+                "puncte": 18,
+                "sinonime": ["fân", "coceni", "iarbă uscată", "paiele"]
+            },
+            {
+                "text": "Cu carton",
+                "puncte": 16,
+                "sinonime": ["cutii"]
+            },
+            {
+                "text": "Cu benzină",
+                "puncte": 14,
+                "sinonime": ["motorină", "spirt", "alcool"]
+            },
+            {
+                "text": "Cu cărți",
+                "puncte": 9,
+                "sinonime": ["caiete"]
+            },
+            {
+                "text": "Cu cărbuni",
+                "puncte": 6,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 600,
+        "intrebare": "Ai eșuat pe o insulă pustie. Care e primul lucru pe care îl faci?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cauți mâncare",
+                "puncte": 22,
+                "sinonime": ["hrană", "fructe", "pescuiești"]
+            },
+            {
+                "text": "Cauți apă",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Faci un adăpost",
+                "puncte": 18,
+                "sinonime": ["colibă"]
+            },
+            {
+                "text": "Faci focul",
+                "puncte": 14,
+                "sinonime": ["cauți lemne"]
+            },
+            {
+                "text": "Ceri ajutor",
+                "puncte": 11,
+                "sinonime": ["SOS", "strigi", "semnale", "strig după ajutor"]
+            },
+            {
+                "text": "Explorezi insula",
+                "puncte": 7,
+                "sinonime": ["te plimbi"]
+            },
+            {
+                "text": "Plângi",
+                "puncte": 5,
+                "sinonime": ["te sperii"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 601,
+        "intrebare": "Albă ca Zăpada s-a săturat de mere. Cu ce o ademenește acum mama vitregă?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pară",
+                "puncte": 24,
+                "sinonime": ["pere", "perele"]
+            },
+            {
+                "text": "Căpșună",
+                "puncte": 18,
+                "sinonime": ["căpșuni"]
+            },
+            {
+                "text": "Banană",
+                "puncte": 14,
+                "sinonime": ["banane"]
+            },
+            {
+                "text": "Piersică",
+                "puncte": 12,
+                "sinonime": ["piersici"]
+            },
+            {
+                "text": "Portocală",
+                "puncte": 10,
+                "sinonime": ["portocale"]
+            },
+            {
+                "text": "Ciocolată",
+                "puncte": 9,
+                "sinonime": ["bomboane"]
+            },
+            {
+                "text": "Cireșe",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Caisă",
+                "puncte": 3,
+                "sinonime": ["caise"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 602,
+        "intrebare": "Ce n-ar trebui să împarți cu nimeni?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Periuța de dinți",
+                "puncte": 30,
+                "sinonime": ["periuță"]
+            },
+            {
+                "text": "Banii",
+                "puncte": 18,
+                "sinonime": ["contul", "cardul", "portofelul"]
+            },
+            {
+                "text": "Partenerul",
+                "puncte": 16,
+                "sinonime": [
+                    "soțul",
+                    "soția",
+                    "iubitul",
+                    "iubita",
+                    "bărbatul",
+                    "nevasta"
+                ]
+            },
+            {
+                "text": "Chiloții",
+                "puncte": 12,
+                "sinonime": ["lenjeria intimă"]
+            },
+            {
+                "text": "Mâncarea",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Prosopul",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Machiajul",
+                "puncte": 5,
+                "sinonime": ["rujul", "fondul de ten"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 603,
+        "intrebare": "Unde se duce o femeie imediat după ce se coafează?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La nuntă",
+                "puncte": 32,
+                "sinonime": []
+            },
+            {
+                "text": "La petrecere",
+                "puncte": 24,
+                "sinonime": ["club"]
+            },
+            {
+                "text": "La întâlnire",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Acasă",
+                "puncte": 11,
+                "sinonime": []
+            },
+            {
+                "text": "La teatru",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "La botez",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "La machiaj",
+                "puncte": 4,
+                "sinonime": ["cosmetică", "manichiură"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 604,
+        "intrebare": "Completează: „Stare de…”",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Ebrietate",
+                "puncte": 26,
+                "sinonime": ["beție", "mahmureală"]
+            },
+            {
+                "text": "Bine",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Urgență",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Oboseală",
+                "puncte": 11,
+                "sinonime": ["somnolență", "somn"]
+            },
+            {
+                "text": "Fericire",
+                "puncte": 10,
+                "sinonime": ["euforie"]
+            },
+            {
+                "text": "Nervozitate",
+                "puncte": 8,
+                "sinonime": ["stres", "nervi"]
+            },
+            {
+                "text": "Rău",
+                "puncte": 5,
+                "sinonime": ["greață"]
+            },
+            {
+                "text": "Grație",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 605,
+        "intrebare": "Cupidon a băut câteva beri pe plajă. În ce nimeresc acum săgețile lui?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "În apă",
+                "puncte": 22,
+                "sinonime": ["mare", "valuri"]
+            },
+            {
+                "text": "În nisip",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "În pești",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "În păsări",
+                "puncte": 14,
+                "sinonime": ["pescăruși"]
+            },
+            {
+                "text": "În umbrele",
+                "puncte": 10,
+                "sinonime": ["cearșafuri", "șezlonguri"]
+            },
+            {
+                "text": "În câini",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "În copaci",
+                "puncte": 6,
+                "sinonime": ["palmieri"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 606,
+        "intrebare": "Rapunzel s-a ras în cap. De ce nu mai are nevoie acum?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "De șampon",
+                "puncte": 30,
+                "sinonime": []
+            },
+            {
+                "text": "De balsam",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "De perie",
+                "puncte": 16,
+                "sinonime": ["pieptene", "pieptenele", "pieptăn"]
+            },
+            {
+                "text": "De uscător de păr",
+                "puncte": 12,
+                "sinonime": ["foen", "feon", "föhn", "fohn"]
+            },
+            {
+                "text": "De mască de păr",
+                "puncte": 8,
+                "sinonime": ["mască"]
+            },
+            {
+                "text": "De gel de păr",
+                "puncte": 7,
+                "sinonime": ["fixativ", "gel", "spumă"]
+            },
+            {
+                "text": "De elastice de păr",
+                "puncte": 5,
+                "sinonime": ["elastic", "agrafe", "clame"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 607,
+        "intrebare": "La ce curs te înscrie soția și ești singurul bărbat din sală?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Yoga",
+                "puncte": 26,
+                "sinonime": []
+            },
+            {
+                "text": "Aerobic",
+                "puncte": 18,
+                "sinonime": ["gimnastică", "fitness"]
+            },
+            {
+                "text": "Balet",
+                "puncte": 16,
+                "sinonime": ["dans", "dansuri"]
+            },
+            {
+                "text": "Zumba",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Pilates",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Gătit",
+                "puncte": 8,
+                "sinonime": ["cofetărie", "bucătărie"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 608,
+        "intrebare": "Ce ai dota cu GPS, ca să știi mereu unde se află?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cheile",
+                "puncte": 26,
+                "sinonime": ["cheile de la mașină", "chei", "cheia"]
+            },
+            {
+                "text": "Copilul",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Soțul",
+                "puncte": 16,
+                "sinonime": [
+                    "soția",
+                    "iubitul",
+                    "partenerul",
+                    "nevasta",
+                    "bărbatul",
+                    "soții"
+                ]
+            },
+            {
+                "text": "Telefonul",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Câinele",
+                "puncte": 10,
+                "sinonime": ["pisica", "cățelul"]
+            },
+            {
+                "text": "Mașina",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Telecomanda",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 609,
+        "intrebare": "Ai muzica în sânge, dar n-ai niciun instrument. Pe ce cânți?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pe oale",
+                "puncte": 26,
+                "sinonime": ["cratițe", "tigaie", "linguri"]
+            },
+            {
+                "text": "Din palme",
+                "puncte": 18,
+                "sinonime": ["palme", "mâini", "bat din palme"]
+            },
+            {
+                "text": "Pe masă",
+                "puncte": 14,
+                "sinonime": ["birou"]
+            },
+            {
+                "text": "Din voce",
+                "puncte": 14,
+                "sinonime": ["gură", "fluier", "vocea", "vocea mea"]
+            },
+            {
+                "text": "Pe frunză",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Pe pahare",
+                "puncte": 8,
+                "sinonime": ["sticle"]
+            },
+            {
+                "text": "Pe bețe",
+                "puncte": 5,
+                "sinonime": ["creioane", "bețele"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 610,
+        "intrebare": "Pe cine n-ar trebui să suni după câteva pahare?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pe fosta",
+                "puncte": 34,
+                "sinonime": ["fostul", "fosta iubită"]
+            },
+            {
+                "text": "Pe șef",
+                "puncte": 24,
+                "sinonime": ["patron"]
+            },
+            {
+                "text": "Pe soție",
+                "puncte": 14,
+                "sinonime": ["soțul", "nevasta", "partenerul"]
+            },
+            {
+                "text": "Pe mama",
+                "puncte": 10,
+                "sinonime": ["părinții", "tata"]
+            },
+            {
+                "text": "Pe soacră",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "La poliție",
+                "puncte": 5,
+                "sinonime": ["poliția"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 611,
+        "intrebare": "Ce meserie zici că are tata, ca să-ți impresionezi colegii de grădiniță?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Polițist",
+                "puncte": 22,
+                "sinonime": ["polițai"]
+            },
+            {
+                "text": "Pompier",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Doctor",
+                "puncte": 16,
+                "sinonime": ["medic", "chirurg"]
+            },
+            {
+                "text": "Pilot",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Astronaut",
+                "puncte": 10,
+                "sinonime": ["cosmonaut"]
+            },
+            {
+                "text": "Fotbalist",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Patron",
+                "puncte": 5,
+                "sinonime": ["director", "șef"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 612,
+        "intrebare": "Ce nu mănânci la birou, de mila colegilor?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Usturoi",
+                "puncte": 36,
+                "sinonime": ["mujdei"]
+            },
+            {
+                "text": "Sarmale",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Ceapă",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Pește",
+                "puncte": 13,
+                "sinonime": ["ton"]
+            },
+            {
+                "text": "Chiftele",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Ostropel",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 613,
+        "intrebare": "Care e cel mai înalt lucru pe care îl vezi la bunici, la țară?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Biserica",
+                "puncte": 30,
+                "sinonime": ["turla", "clopotnița"]
+            },
+            {
+                "text": "Copacul",
+                "puncte": 20,
+                "sinonime": ["nucul", "plopul", "pomul"]
+            },
+            {
+                "text": "Casa",
+                "puncte": 14,
+                "sinonime": ["acoperișul"]
+            },
+            {
+                "text": "Căpița de fân",
+                "puncte": 12,
+                "sinonime": ["claia", "fân"]
+            },
+            {
+                "text": "Dealul",
+                "puncte": 8,
+                "sinonime": ["muntele"]
+            },
+            {
+                "text": "Stâlpul",
+                "puncte": 7,
+                "sinonime": ["stâlp de curent"]
+            },
+            {
+                "text": "Gardul",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 614,
+        "intrebare": "În afară de pat, ce mai e făcut pentru două persoane?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Canapeaua",
+                "puncte": 28,
+                "sinonime": []
+            },
+            {
+                "text": "Masa",
+                "puncte": 15,
+                "sinonime": []
+            },
+            {
+                "text": "Mașina",
+                "puncte": 13,
+                "sinonime": ["decapotabilă"]
+            },
+            {
+                "text": "Motocicleta",
+                "puncte": 12,
+                "sinonime": ["scuter"]
+            },
+            {
+                "text": "Plapuma",
+                "puncte": 10,
+                "sinonime": ["pătura"]
+            },
+            {
+                "text": "Bicicleta",
+                "puncte": 8,
+                "sinonime": ["tandem"]
+            },
+            {
+                "text": "Leagănul",
+                "puncte": 8,
+                "sinonime": ["balansoar"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 615,
+        "intrebare": "Ce are un clovn în buzunare?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Baloane",
+                "puncte": 34,
+                "sinonime": []
+            },
+            {
+                "text": "Confetti",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "Bomboane",
+                "puncte": 14,
+                "sinonime": ["dulciuri", "acadele"]
+            },
+            {
+                "text": "Flori",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Batiste",
+                "puncte": 8,
+                "sinonime": ["batistă"]
+            },
+            {
+                "text": "Un nas roșu",
+                "puncte": 7,
+                "sinonime": ["nasul"]
+            },
+            {
+                "text": "Un fluier",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "Un pistol cu apă",
+                "puncte": 3,
+                "sinonime": ["pistol"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 616,
+        "intrebare": "Ce animal ar fi bodyguard la un club de fițe?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Leul",
+                "puncte": 26,
+                "sinonime": ["leu"]
+            },
+            {
+                "text": "Ursul",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Gorila",
+                "puncte": 16,
+                "sinonime": ["maimuța"]
+            },
+            {
+                "text": "Câinele",
+                "puncte": 12,
+                "sinonime": ["bulldog", "pitbull"]
+            },
+            {
+                "text": "Rinocerul",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Elefantul",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Tigrul",
+                "puncte": 5,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 617,
+        "intrebare": "Cu ce nume de alint n-ai vrea să fii strigat de față cu colegii?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pui",
+                "puncte": 28,
+                "sinonime": ["puișor", "puiule"]
+            },
+            {
+                "text": "Iubi",
+                "puncte": 18,
+                "sinonime": [
+                    "iubire",
+                    "iubițel",
+                    "iubita",
+                    "iubitule",
+                    "iubitul"
+                ]
+            },
+            {
+                "text": "Pisicuță",
+                "puncte": 14,
+                "sinonime": ["pisi", "pisoiaș"]
+            },
+            {
+                "text": "Ursuleț",
+                "puncte": 12,
+                "sinonime": ["ursulică"]
+            },
+            {
+                "text": "Bebe",
+                "puncte": 10,
+                "sinonime": ["bebeluș", "bebi"]
+            },
+            {
+                "text": "Dulceață",
+                "puncte": 6,
+                "sinonime": ["dulcică", "zahăr"]
+            },
+            {
+                "text": "Păpușel",
+                "puncte": 4,
+                "sinonime": ["păpușă"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 618,
+        "intrebare": "Ce nume de zeu are câinele fioros al vecinului?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Zeus",
+                "puncte": 46,
+                "sinonime": []
+            },
+            {
+                "text": "Ares",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Thor",
+                "puncte": 12,
+                "sinonime": ["Tor"]
+            },
+            {
+                "text": "Hercule",
+                "puncte": 10,
+                "sinonime": ["Hercules"]
+            },
+            {
+                "text": "Apollo",
+                "puncte": 6,
+                "sinonime": ["Apolo"]
+            },
+            {
+                "text": "Atena",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 619,
+        "intrebare": "În afară de mașină și telefon, ce ar fi părut vrăjitorie acum 400 de ani?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Televizorul",
+                "puncte": 26,
+                "sinonime": []
+            },
+            {
+                "text": "Calculatorul",
+                "puncte": 18,
+                "sinonime": ["laptopul"]
+            },
+            {
+                "text": "Avionul",
+                "puncte": 14,
+                "sinonime": ["elicopterul"]
+            },
+            {
+                "text": "Becul",
+                "puncte": 12,
+                "sinonime": ["lumina", "curentul"]
+            },
+            {
+                "text": "Radioul",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Cuptorul cu microunde",
+                "puncte": 8,
+                "sinonime": ["microunde"]
+            },
+            {
+                "text": "Aparatul foto",
+                "puncte": 5,
+                "sinonime": ["camera foto", "poza"]
+            },
+            {
+                "text": "Mașina de spălat",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 620,
+        "intrebare": "Ce face o broască mai bine decât tine?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Sare",
+                "puncte": 38,
+                "sinonime": ["sare mai sus", "săritul"]
+            },
+            {
+                "text": "Înoată",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Orăcăie",
+                "puncte": 14,
+                "sinonime": ["cântă"]
+            },
+            {
+                "text": "Prinde muște",
+                "puncte": 14,
+                "sinonime": ["mănâncă muște"]
+            },
+            {
+                "text": "Scoate limba",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Se transformă în prinț",
+                "puncte": 3,
+                "sinonime": ["prinț"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 621,
+        "intrebare": "Cum e o fată pe care o alinți „albinuța”?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Harnică",
+                "puncte": 44,
+                "sinonime": ["muncitoare", "gospodină"]
+            },
+            {
+                "text": "Dulce",
+                "puncte": 16,
+                "sinonime": ["ca mierea"]
+            },
+            {
+                "text": "Agilă",
+                "puncte": 8,
+                "sinonime": ["rapidă", "sprintenă"]
+            },
+            {
+                "text": "Mică",
+                "puncte": 8,
+                "sinonime": ["micuță"]
+            },
+            {
+                "text": "Înțepată",
+                "puncte": 8,
+                "sinonime": ["înțeapă", "rea"]
+            },
+            {
+                "text": "Drăguță",
+                "puncte": 7,
+                "sinonime": ["frumoasă", "simpatică"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 622,
+        "intrebare": "Ce are o rață și tu nu ai?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pene",
+                "puncte": 34,
+                "sinonime": ["puf", "penele"]
+            },
+            {
+                "text": "Cioc",
+                "puncte": 26,
+                "sinonime": []
+            },
+            {
+                "text": "Aripi",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "Coadă",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Ouă",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "Pui",
+                "puncte": 3,
+                "sinonime": ["boboci", "rățuște"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 623,
+        "intrebare": "Ce face Moș Crăciun vara?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Doarme",
+                "puncte": 26,
+                "sinonime": []
+            },
+            {
+                "text": "Se odihnește",
+                "puncte": 20,
+                "sinonime": ["se relaxează"]
+            },
+            {
+                "text": "Pleacă în vacanță",
+                "puncte": 18,
+                "sinonime": ["concediu"]
+            },
+            {
+                "text": "Face jucării",
+                "puncte": 14,
+                "sinonime": ["fabrică jucării", "pregătește cadouri"]
+            },
+            {
+                "text": "Stă la plajă",
+                "puncte": 12,
+                "sinonime": ["mare", "face plajă"]
+            },
+            {
+                "text": "Stă cu Crăciunița",
+                "puncte": 5,
+                "sinonime": ["soția", "stă cu soția"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 624,
+        "intrebare": "Unde găsește sigur praf o soacră, în casa nurorii?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pe dulap",
+                "puncte": 26,
+                "sinonime": []
+            },
+            {
+                "text": "Pe tocul ușii",
+                "puncte": 17,
+                "sinonime": ["ușă"]
+            },
+            {
+                "text": "Pe televizor",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Sub pat",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "După mobilă",
+                "puncte": 10,
+                "sinonime": ["în spatele mobilei"]
+            },
+            {
+                "text": "Sub covor",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "În bibliotecă",
+                "puncte": 5,
+                "sinonime": ["cărți"]
+            },
+            {
+                "text": "Pe frigider",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 625,
+        "intrebare": "E bacalaureatul animalelor. Cine e șef de promoție?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Bufnița",
+                "puncte": 28,
+                "sinonime": []
+            },
+            {
+                "text": "Vulpea",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Leul",
+                "puncte": 14,
+                "sinonime": ["leu"]
+            },
+            {
+                "text": "Maimuța",
+                "puncte": 12,
+                "sinonime": ["cimpanzeul"]
+            },
+            {
+                "text": "Elefantul",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Ursul",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Cioara",
+                "puncte": 4,
+                "sinonime": ["corbul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 626,
+        "intrebare": "Ce găsești în bucătăria bunicilor, dar sigur nu la Casa Albă?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Sobă cu lemne",
+                "puncte": 28,
+                "sinonime": ["sobă", "plită"]
+            },
+            {
+                "text": "Oale de lut",
+                "puncte": 16,
+                "sinonime": ["ulcică", "ulcior"]
+            },
+            {
+                "text": "Ceaun",
+                "puncte": 14,
+                "sinonime": ["tuci"]
+            },
+            {
+                "text": "Făcăleț",
+                "puncte": 12,
+                "sinonime": ["mestecător"]
+            },
+            {
+                "text": "Linguri de lemn",
+                "puncte": 10,
+                "sinonime": ["lingură de lemn"]
+            },
+            {
+                "text": "Butelie",
+                "puncte": 8,
+                "sinonime": []
+            },
+            {
+                "text": "Ștergare",
+                "puncte": 6,
+                "sinonime": ["ștergar", "mileuri"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 627,
+        "intrebare": "Ai murat toți castraveții. Ce legumă îți pui acum pe ochi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cartofi",
+                "puncte": 28,
+                "sinonime": []
+            },
+            {
+                "text": "Roșii",
+                "puncte": 24,
+                "sinonime": ["roșie", "roșia"]
+            },
+            {
+                "text": "Morcovi",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Dovlecei",
+                "puncte": 14,
+                "sinonime": ["zucchini"]
+            },
+            {
+                "text": "Vinete",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Gogonele",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 628,
+        "intrebare": "Ce poveste are un număr în titlu?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Capra cu trei iezi",
+                "puncte": 28,
+                "sinonime": ["capra"]
+            },
+            {
+                "text": "Cei trei purceluși",
+                "puncte": 20,
+                "sinonime": ["purceluși"]
+            },
+            {
+                "text": "Albă ca Zăpada și cei șapte pitici",
+                "puncte": 18,
+                "sinonime": ["Albă ca Zăpada", "șapte pitici"]
+            },
+            {
+                "text": "Punguța cu doi bani",
+                "puncte": 14,
+                "sinonime": ["punguța"]
+            },
+            {
+                "text": "Soacra cu trei nurori",
+                "puncte": 8,
+                "sinonime": ["soacra"]
+            },
+            {
+                "text": "Ali Baba și cei 40 de hoți",
+                "puncte": 5,
+                "sinonime": ["Ali Baba"]
+            },
+            {
+                "text": "O mie și una de nopți",
+                "puncte": 3,
+                "sinonime": ["1001 de nopți"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 629,
+        "intrebare": "Când țipă de bucurie și cel mai serios bărbat?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Când dă gol echipa lui",
+                "puncte": 36,
+                "sinonime": [
+                    "gol",
+                    "la meci",
+                    "fotbal",
+                    "dă gol",
+                    "câștigă echipa lui",
+                    "dă steaua gol"
+                ]
+            },
+            {
+                "text": "Când i se naște copilul",
+                "puncte": 18,
+                "sinonime": ["devine tată", "copil", "naștere"]
+            },
+            {
+                "text": "Când câștigă la loto",
+                "puncte": 16,
+                "sinonime": ["loto", "câștigă bani"]
+            },
+            {
+                "text": "Când își ia mașină",
+                "puncte": 10,
+                "sinonime": ["mașină nouă"]
+            },
+            {
+                "text": "Când îi crește salariul",
+                "puncte": 8,
+                "sinonime": ["mărire de salariu", "salariu"]
+            },
+            {
+                "text": "Când pleacă soacra",
+                "puncte": 4,
+                "sinonime": ["soacra"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 630,
+        "intrebare": "Ce stă pe scaun și nu e om?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Pisica",
+                "puncte": 36,
+                "sinonime": []
+            },
+            {
+                "text": "Hainele",
+                "puncte": 22,
+                "sinonime": ["geaca", "blugii"]
+            },
+            {
+                "text": "Câinele",
+                "puncte": 16,
+                "sinonime": []
+            },
+            {
+                "text": "Perna",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Geanta",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Păpușa",
+                "puncte": 3,
+                "sinonime": ["ursulețul"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 631,
+        "intrebare": "Ce are un om convins că „l-a tras curentul”?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Durere de spate",
+                "puncte": 26,
+                "sinonime": ["spate", "junghi", "îl doare spatele"]
+            },
+            {
+                "text": "Gât înțepenit",
+                "puncte": 22,
+                "sinonime": [
+                    "durere de gât",
+                    "torticolis",
+                    "îl doare gâtul",
+                    "gâtul"
+                ]
+            },
+            {
+                "text": "Durere de cap",
+                "puncte": 14,
+                "sinonime": ["migrenă", "îl doare capul"]
+            },
+            {
+                "text": "Durere de ureche",
+                "puncte": 11,
+                "sinonime": ["ureche", "îl doare urechea"]
+            },
+            {
+                "text": "Îi curge nasul",
+                "puncte": 9,
+                "sinonime": ["nas înfundat", "răceală"]
+            },
+            {
+                "text": "Tuse",
+                "puncte": 6,
+                "sinonime": ["tușește", "tusea"]
+            },
+            {
+                "text": "Durere de măsea",
+                "puncte": 4,
+                "sinonime": ["măsea", "îl doare măseaua"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 632,
+        "intrebare": "Ce întrebare incomodă îți pun rudele la masa de familie?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Când te căsătorești",
+                "puncte": 34,
+                "sinonime": ["când te însori", "când te măriți", "nunta"]
+            },
+            {
+                "text": "Când faci copii",
+                "puncte": 24,
+                "sinonime": ["copii"]
+            },
+            {
+                "text": "Ce salariu ai",
+                "puncte": 14,
+                "sinonime": ["câți bani câștigi", "salariu"]
+            },
+            {
+                "text": "Unde lucrezi",
+                "puncte": 9,
+                "sinonime": ["ce lucrezi"]
+            },
+            {
+                "text": "Ai pe cineva",
+                "puncte": 7,
+                "sinonime": ["ai iubit", "ai iubită"]
+            },
+            {
+                "text": "Cât a costat mașina",
+                "puncte": 4,
+                "sinonime": ["mașina"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 633,
+        "intrebare": "Te-a mușcat un păianjen radioactiv. Ce superputere ai?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Te cațeri pe pereți",
+                "puncte": 34,
+                "sinonime": ["mergi pe pereți", "cățărat", "te urci pe pereți"]
+            },
+            {
+                "text": "Arunci pânze de păianjen",
+                "puncte": 20,
+                "sinonime": ["pânză de păianjen"]
+            },
+            {
+                "text": "Zbori",
+                "puncte": 14,
+                "sinonime": ["zbor"]
+            },
+            {
+                "text": "Ești foarte puternic",
+                "puncte": 12,
+                "sinonime": ["putere", "forță"]
+            },
+            {
+                "text": "Ai viteză",
+                "puncte": 8,
+                "sinonime": ["ești rapid"]
+            },
+            {
+                "text": "Ești invizibil",
+                "puncte": 4,
+                "sinonime": ["invizibilitate"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 634,
+        "intrebare": "În ce limbă sună cel mai romantic „te iubesc”?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Franceză",
+                "puncte": 36,
+                "sinonime": []
+            },
+            {
+                "text": "Engleză",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Română",
+                "puncte": 15,
+                "sinonime": []
+            },
+            {
+                "text": "Italiană",
+                "puncte": 13,
+                "sinonime": []
+            },
+            {
+                "text": "Spaniolă",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Germană",
+                "puncte": 3,
+                "sinonime": ["nemțește"]
+            },
+            {
+                "text": "Turcă",
+                "puncte": 2,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 635,
+        "intrebare": "Dacă traficul ar fi un film, ce gen ar fi?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Horror",
+                "puncte": 38,
+                "sinonime": ["groază"]
+            },
+            {
+                "text": "Comedie",
+                "puncte": 18,
+                "sinonime": []
+            },
+            {
+                "text": "Dramă",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Acțiune",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "SF",
+                "puncte": 5,
+                "sinonime": ["science fiction", "film SF"]
+            },
+            {
+                "text": "Aventură",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Polițist",
+                "puncte": 4,
+                "sinonime": ["thriller"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 636,
+        "intrebare": "La ce ar fi românii campioni, dacă ar fi sport olimpic?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La băut",
+                "puncte": 24,
+                "sinonime": ["băutură", "bere", "berea"]
+            },
+            {
+                "text": "La mâncat",
+                "puncte": 22,
+                "sinonime": ["mâncare", "sarmale"]
+            },
+            {
+                "text": "La bârfă",
+                "puncte": 18,
+                "sinonime": ["bârfit"]
+            },
+            {
+                "text": "La petreceri",
+                "puncte": 10,
+                "sinonime": ["nunți", "chefuri"]
+            },
+            {
+                "text": "La somn",
+                "puncte": 8,
+                "sinonime": ["dormit"]
+            },
+            {
+                "text": "La cumpărături",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "La pescuit",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 637,
+        "intrebare": "Ce zace cu zilele în chiuvetă, că nimeni nu vrea să spele?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Oala",
+                "puncte": 28,
+                "sinonime": ["cratița"]
+            },
+            {
+                "text": "Tigaia",
+                "puncte": 24,
+                "sinonime": []
+            },
+            {
+                "text": "Farfuriile",
+                "puncte": 16,
+                "sinonime": ["vasele", "vase"]
+            },
+            {
+                "text": "Tava",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Paharele",
+                "puncte": 6,
+                "sinonime": ["cănile", "căni"]
+            },
+            {
+                "text": "Tacâmurile",
+                "puncte": 5,
+                "sinonime": ["linguri", "furculițe"]
+            },
+            {
+                "text": "Grătarul",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 638,
+        "intrebare": "Cu ce ar ajunge azi Cenușăreasa la bal?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cu taxiul",
+                "puncte": 24,
+                "sinonime": ["Uber", "Bolt"]
+            },
+            {
+                "text": "Cu limuzina",
+                "puncte": 20,
+                "sinonime": []
+            },
+            {
+                "text": "Cu mașina personală",
+                "puncte": 18,
+                "sinonime": ["mașină", "decapotabilă"]
+            },
+            {
+                "text": "Cu trotineta",
+                "puncte": 11,
+                "sinonime": []
+            },
+            {
+                "text": "Cu motocicleta",
+                "puncte": 8,
+                "sinonime": ["scuter"]
+            },
+            {
+                "text": "Cu metroul",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Cu elicopterul",
+                "puncte": 4,
+                "sinonime": []
+            },
+            {
+                "text": "Cu bicicleta",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 639,
+        "intrebare": "În ce meserie taci mai mult decât vorbești?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Psiholog",
+                "puncte": 22,
+                "sinonime": ["psihiatru"]
+            },
+            {
+                "text": "Informatician",
+                "puncte": 18,
+                "sinonime": ["programator"]
+            },
+            {
+                "text": "Paznic",
+                "puncte": 14,
+                "sinonime": ["agent de pază"]
+            },
+            {
+                "text": "Mim",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Contabil",
+                "puncte": 10,
+                "sinonime": []
+            },
+            {
+                "text": "Bibliotecar",
+                "puncte": 9,
+                "sinonime": []
+            },
+            {
+                "text": "Croitor",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Doctor",
+                "puncte": 3,
+                "sinonime": ["chirurg", "medic"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 640,
+        "intrebare": "Treci cinci minute pe la mătușa. Cu ce insistă să te servească?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Cafea",
+                "puncte": 24,
+                "sinonime": []
+            },
+            {
+                "text": "Prăjitură",
+                "puncte": 22,
+                "sinonime": ["cozonac", "chec"]
+            },
+            {
+                "text": "Dulceață",
+                "puncte": 14,
+                "sinonime": []
+            },
+            {
+                "text": "Vișinată",
+                "puncte": 10,
+                "sinonime": ["țuică", "pălincă"]
+            },
+            {
+                "text": "Gogoși",
+                "puncte": 8,
+                "sinonime": ["clătite"]
+            },
+            {
+                "text": "Suc",
+                "puncte": 7,
+                "sinonime": []
+            },
+            {
+                "text": "Sarmale",
+                "puncte": 5,
+                "sinonime": ["ciorbă"]
+            },
+            {
+                "text": "Apă",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 641,
+        "intrebare": "De ce refuză azi porumbelul voiajor să zboare?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Plouă",
+                "puncte": 26,
+                "sinonime": ["vreme rea", "furtună", "vânt"]
+            },
+            {
+                "text": "E obosit",
+                "puncte": 20,
+                "sinonime": ["oboseală"]
+            },
+            {
+                "text": "E frig",
+                "puncte": 12,
+                "sinonime": ["iarnă", "ninge"]
+            },
+            {
+                "text": "E bolnav",
+                "puncte": 10,
+                "sinonime": ["accidentat", "aripă ruptă"]
+            },
+            {
+                "text": "Drumul e lung",
+                "puncte": 10,
+                "sinonime": ["prea departe"]
+            },
+            {
+                "text": "Are pui",
+                "puncte": 8,
+                "sinonime": ["familie", "porumbiță"]
+            },
+            {
+                "text": "I s-a stricat GPS-ul",
+                "puncte": 4,
+                "sinonime": ["navigația", "s-a rătăcit"]
+            },
+            {
+                "text": "E bătrân",
+                "puncte": 3,
+                "sinonime": ["vârsta"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 642,
+        "intrebare": "Ce face șeful tău în cele mai negre coșmaruri ale tale?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Te dă afară",
+                "puncte": 40,
+                "sinonime": ["te concediază"]
+            },
+            {
+                "text": "Te ceartă",
+                "puncte": 16,
+                "sinonime": ["țipă", "urlă"]
+            },
+            {
+                "text": "Te pune la muncă",
+                "puncte": 14,
+                "sinonime": ["ore suplimentare", "peste program"]
+            },
+            {
+                "text": "Îți taie salariul",
+                "puncte": 12,
+                "sinonime": ["prima", "salariul"]
+            },
+            {
+                "text": "Te cheamă din concediu",
+                "puncte": 6,
+                "sinonime": ["te sună în weekend", "concediu"]
+            },
+            {
+                "text": "Te retrogradează",
+                "puncte": 4,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 643,
+        "intrebare": "Dacă nu gătești, ce faci totuși în bucătărie?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Mănânci",
+                "puncte": 34,
+                "sinonime": []
+            },
+            {
+                "text": "Speli vasele",
+                "puncte": 20,
+                "sinonime": ["vase"]
+            },
+            {
+                "text": "Bei cafea",
+                "puncte": 14,
+                "sinonime": ["cafeluță"]
+            },
+            {
+                "text": "Faci curat",
+                "puncte": 9,
+                "sinonime": ["curățenie"]
+            },
+            {
+                "text": "Stai la povești",
+                "puncte": 8,
+                "sinonime": ["vorbești", "bârfești", "socializezi"]
+            },
+            {
+                "text": "Te uiți la televizor",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Citești",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 644,
+        "intrebare": "Unde lucrezi dacă asculți scuze toată ziua?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "La școală",
+                "puncte": 26,
+                "sinonime": ["profesor", "profesoară"]
+            },
+            {
+                "text": "La poliție",
+                "puncte": 22,
+                "sinonime": []
+            },
+            {
+                "text": "La bancă",
+                "puncte": 13,
+                "sinonime": []
+            },
+            {
+                "text": "La call center",
+                "puncte": 12,
+                "sinonime": ["relații cu clienții"]
+            },
+            {
+                "text": "La primărie",
+                "puncte": 8,
+                "sinonime": ["ghișeu"]
+            },
+            {
+                "text": "La tribunal",
+                "puncte": 7,
+                "sinonime": ["judecătorie"]
+            },
+            {
+                "text": "La biserică",
+                "puncte": 4,
+                "sinonime": ["preot"]
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 645,
+        "intrebare": "Ce pasăre merge pe jos mai mult decât zboară?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Găina",
+                "puncte": 36,
+                "sinonime": []
+            },
+            {
+                "text": "Rața",
+                "puncte": 18,
+                "sinonime": ["gâsca"]
+            },
+            {
+                "text": "Struțul",
+                "puncte": 17,
+                "sinonime": []
+            },
+            {
+                "text": "Pinguinul",
+                "puncte": 12,
+                "sinonime": []
+            },
+            {
+                "text": "Curcanul",
+                "puncte": 6,
+                "sinonime": []
+            },
+            {
+                "text": "Barza",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Papagalul",
+                "puncte": 2,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
+    },
+    {
+        "id": 646,
+        "intrebare": "În ce meserie măsori de trei ori și tai o dată?",
+        "sursa": "estimare",
+        "raspunsuri": [
+            {
+                "text": "Croitor",
+                "puncte": 34,
+                "sinonime": ["croitoreasă"]
+            },
+            {
+                "text": "Tâmplar",
+                "puncte": 30,
+                "sinonime": ["dulgher"]
+            },
+            {
+                "text": "Constructor",
+                "puncte": 12,
+                "sinonime": ["zidar", "faianțar"]
+            },
+            {
+                "text": "Chirurg",
+                "puncte": 10,
+                "sinonime": ["doctor"]
+            },
+            {
+                "text": "Cizmar",
+                "puncte": 5,
+                "sinonime": []
+            },
+            {
+                "text": "Frizer",
+                "puncte": 3,
+                "sinonime": []
+            }
+        ],
+        "ton": "emisiune"
     }
 ]

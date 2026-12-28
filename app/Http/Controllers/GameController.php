@@ -27,10 +27,11 @@ class GameController extends Controller
         $teams = $request->validated('teams');
         $multipliers = Game::multipliers();
 
-        // At least two spicy questions, the rest from the whole bank, shuffled.
-        $spicy = Question::available()->where('tone', QuestionTone::Spicy)->limit(Game::SPICY_QUESTIONS)->pluck('id');
-        $questions = $spicy
-            ->merge(Question::available()->whereNotIn('id', $spicy)->limit(count($multipliers) - $spicy->count())->pluck('id'))
+        // At least two questions from the show and two spicy ones, the rest from the whole bank, shuffled.
+        $chosen = Question::available()->where('tone', QuestionTone::Show)->limit(Game::SHOW_QUESTIONS)->pluck('id')
+            ->merge(Question::available()->where('tone', QuestionTone::Spicy)->limit(Game::SPICY_QUESTIONS)->pluck('id'));
+        $questions = $chosen
+            ->merge(Question::available()->whereNotIn('id', $chosen)->limit(count($multipliers) - $chosen->count())->pluck('id'))
             ->shuffle()
             ->values();
 

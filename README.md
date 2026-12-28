@@ -74,7 +74,7 @@ Both windows must stay open in the same browser on the same laptop. The presente
 
 Useful buttons during the game:
 
-- **Show answers** shows the host every answer of the question, greyed out. The players' screen never shows them.
+- **Show answers** shows the host every answer of the question, greyed out. The players' screen never shows them. It works once the question is revealed, and turns off by itself when a new round starts or the question is replaced.
 - **Undo** cancels the last answer or X, if the host made a mistake.
 - **Replace question** swaps the question at any point of the round. It asks first, then the round starts again with the new question; the team scores stay.
 - **End game** stops the game.

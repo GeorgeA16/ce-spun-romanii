@@ -37,7 +37,7 @@ Dezvoltatorul este foarte familiar cu Laravel. Preferă soluții simple, fără 
 - **Furtul:** după al treilea X, cealaltă echipă are **un singur răspuns**; dacă e pe tabel, ia toate punctele rundei (inclusiv cele ghicite de prima echipă). La al doilea X apare 3 secunde un modal care anunță cealaltă echipă că se poate sfătui.
 - **Multiplicatori ficși:** rundele 1–3 normale, runda 4 ×2, runda 5 ×3 (`Game::MULTIPLIERS`).
 - **Undo** pentru ultimul X sau răspuns (șterge ultimul `round_event`).
-- **Show answers** (doar pe pagina prezentatorului): arată toate răspunsurile întrebării, estompate, înainte să fie ghicite. Proiectorul nu le vede.
+- **Show answers** (doar pe pagina prezentatorului): arată toate răspunsurile întrebării, estompate, înainte să fie ghicite. Proiectorul nu le vede. Se poate apăsa doar după Reveal question și se oprește singur la runda următoare și la „Replace question".
 
 ## Design: stilul A, „Studio TV"
 

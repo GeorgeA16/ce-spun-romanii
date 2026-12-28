@@ -67,6 +67,7 @@ function loadRound() {
 
     introOpen.value = props.round !== null && !started;
     questionShown.value = started;
+    peek.value = false;
     guess.value = '';
     message.value = '';
 }
@@ -617,6 +618,7 @@ onMounted(loadSounds);
                         type="button"
                         class="btn-quiet"
                         :aria-pressed="peek"
+                        :disabled="!questionShown"
                         @click="peek = !peek"
                     >
                         {{ peek ? 'Hide answers' : 'Show answers' }}
